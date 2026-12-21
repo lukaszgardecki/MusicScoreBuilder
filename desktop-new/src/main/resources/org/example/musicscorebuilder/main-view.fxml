@@ -6,16 +6,16 @@
 
     <top>
         <VBox>
-<!--            <fx:include source="menu-bar.fxml"/>-->
-<!--            <fx:include source="toolbar.fxml"/>-->
+            <fx:include source="menu-bar.fxml"/>
+            <fx:include source="toolbar.fxml"/>
         </VBox>
     </top>
 
-<!--    <left><fx:include source="left.fxml"/></left>-->
+    <left><fx:include source="left.fxml"/></left>
 
-<!--    <right><fx:include source="right.fxml"/></right>-->
+    <right><fx:include source="right.fxml"/></right>
 
-<!--    <center><fx:include source="center.fxml"/></center>-->
+    <center><fx:include source="center.fxml"/></center>
 
     <bottom>
         <HBox spacing="20" style="-fx-padding: 5; -fx-background-color: #e0e0e0;">
