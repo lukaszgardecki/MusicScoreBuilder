@@ -1,0 +1,221 @@
+/* --- OGÓLNE STYLE PRZYCISKÓW --- */
+.btn {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 7px 10px;
+    -fx-background-radius: 6px;
+    -fx-border-radius: 6px;
+    -fx-cursor: hand;
+    -fx-alignment: center;
+}
+
+/* --- PRZYCISK: NOWY TRYB --- */
+.btn-success {
+    -fx-background-color: #ECFDF5;
+    -fx-border-color: #A7F3D0;
+    -fx-border-width: 1px;
+}
+
+.btn-success:hover {
+    -fx-background-color: #D1FAE5;
+    -fx-border-color: #6EE7B7;
+}
+
+.btn-success:pressed {
+    -fx-background-color: #A7F3D0;
+}
+
+.btn-success .icon {
+    -fx-background-color: #10B981;
+}
+
+.btn-success:hover .icon {
+    -fx-background-color: #059669;
+}
+
+/* --- PRZYCISK: NOWY FOLDER --- */
+.btn-folder {
+    -fx-background-color: #FFFBEB;
+    -fx-border-color: #FDE68A;
+    -fx-border-width: 1px;
+}
+
+.btn-folder:hover {
+    -fx-background-color: #FEF3C7;
+    -fx-border-color: #FCD34D;
+}
+
+.btn-folder:pressed {
+    -fx-background-color: #FDE68A;
+}
+
+.btn-folder .icon {
+    -fx-background-color: #F59E0B;
+}
+
+.btn-folder:hover .icon {
+    -fx-background-color: #D97706;
+}
+
+/* --- PRZYCISK: NOWY PLIK --- */
+.btn-file {
+    -fx-background-color: #EFF6FF;
+    -fx-border-color: #BFDBFE;
+    -fx-border-width: 1px;
+}
+
+.btn-file:hover {
+    -fx-background-color: #DBEAFE;
+    -fx-border-color: #93C5FD;
+}
+
+.btn-file:pressed {
+    -fx-background-color: #BFDBFE;
+}
+
+.btn-file .icon {
+    -fx-background-color: #3B82F6;
+}
+
+.btn-file:hover .icon {
+    -fx-background-color: #1D4ED8;
+}
+
+/* --- PRZYCISK: USUŃ --- */
+.btn-danger {
+    -fx-background-color: #FEF2F2;
+    -fx-border-color: #FECACA;
+    -fx-border-width: 1px;
+}
+
+.btn-danger:hover {
+    -fx-background-color: #DC2626;
+    -fx-border-color: #DC2626;
+}
+
+.btn-danger:pressed {
+    -fx-background-color: #B91C1C;
+    -fx-border-color: #B91C1C;
+}
+
+.btn-danger .icon {
+    -fx-background-color: #EF4444;
+}
+
+.btn-danger:hover .icon {
+    -fx-background-color: #FFFFFF;
+}
+
+/* Stan zablokowany */
+.btn-danger:disabled {
+    -fx-background-color: #F9FAFB;
+    -fx-border-color: #E5E7EB;
+    -fx-opacity: 0.6;
+    -fx-cursor: default;
+}
+
+.btn-danger:disabled .icon {
+    -fx-background-color: #9CA3AF;
+}
+
+/* --- KLASY IKON SVG --- */
+.icon {
+    -fx-min-width: 16px;
+    -fx-min-height: 16px;
+    -fx-max-width: 16px;
+    -fx-max-height: 16px;
+}
+
+.icon-folder-add {
+    -fx-shape: "M10 4H2a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2zm3 9h-2v2h-2v-2H7v-2h2V9h2v2h2v2z";
+}
+
+.icon-file-add {
+    -fx-shape: "M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6H6zm7 7V3.5L18.5 9H13zm0 7h-2v2h-2v-2H7v-2h2v-2h2v2h2v2z";
+}
+
+.icon-trash {
+    -fx-shape: "M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z";
+}
+
+.icon-plus {
+    -fx-shape: "M19 10.5h-5.5V5h-3v5.5H5v3h5.5V19h3v-5.5H19v-3z";
+}
+
+.icon-minus {
+    -fx-shape: "M5 5h0.01v0.01h-0.01z M19 18.99h0.01v0.01h-0.01z M5 10.5h14v3H5z";
+}
+
+/* --- SEKCJA LISTVIEW --- */
+.list-view {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-border-color: #E5E7EB;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-background-color: transparent, #FFFFFF;
+    -fx-padding: 1px;
+}
+
+.list-view:focused {
+    -fx-border-color: #E5E7EB;
+    -fx-background-color: transparent, #FFFFFF;
+}
+
+.list-cell {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #1F2937;
+}
+
+.list-cell:odd,
+.list-cell:even,
+.list-cell:empty {
+    -fx-background-color: #FFFFFF;
+}
+
+.list-cell:filled:hover {
+    -fx-background-color: #F3F4F6;
+}
+
+.list-cell:filled:selected,
+.list-cell:filled:selected:hover {
+    -fx-background-color: #DBEAFE;
+    -fx-text-fill: #1E40AF;
+}
+
+/* --- SEKCJA METADANYCH UTWORU --- */
+.metadata-panel {
+    -fx-background-color: #FAFAFA;
+    -fx-border-color: #E5E7EB;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px 10px;
+}
+
+.metadata-title {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #374151;
+}
+
+.field-label {
+    -fx-font-size: 10px;
+    -fx-text-fill: #6B7280;
+    -fx-font-weight: bold;
+}
+
+.metadata-input {
+    -fx-font-size: 11px;
+    -fx-padding: 4px 6px;
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #D1D5DB;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.metadata-input:focused {
+    -fx-border-color: #3B82F6;
+}

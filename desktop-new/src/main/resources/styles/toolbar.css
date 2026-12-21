@@ -1,0 +1,32 @@
+.main-toolbar {
+    -fx-padding: 0;
+    -fx-min-height: 41;
+    -fx-pref-height: 41;
+    -fx-max-height: 41;
+}
+
+.toolbar-btn {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-background-insets: 0;
+    -fx-min-width: 35;
+    -fx-pref-width: 35;
+    -fx-max-width: 35;
+
+    -fx-min-height: 35;
+    -fx-pref-height: 35;
+    -fx-max-height: 35;
+    -fx-font-size: 14;
+}
+
+.toolbar-btn:hover {
+    -fx-background-color: rgba(0, 0, 0, 0.15);
+}
+
+.toolbar-btn:pressed {
+    -fx-background-color: rgba(0, 0, 0, 0.25);
+}
+
+.toolbar-btn.active {
+    -fx-background-color: rgba(0, 120, 215, 0.34);
+}
