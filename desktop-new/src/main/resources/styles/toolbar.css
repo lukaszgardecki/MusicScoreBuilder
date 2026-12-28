@@ -1,32 +1,69 @@
-.main-toolbar {
-    -fx-padding: 0;
+.tool-bar.main-toolbar {
+    -fx-padding: 0 4px;
+    -fx-spacing: 4px;
     -fx-min-height: 41;
     -fx-pref-height: 41;
     -fx-max-height: 41;
+    -fx-background-color: #f4f4f4;
+    -fx-background-insets: 0;
+    -fx-border-color: #ced1d4 transparent #ced1d4 transparent;
+    -fx-border-width: 1px 0 1px 0;
+    -fx-border-insets: 0;
+    -fx-snap-to-pixel: true;
 }
 
 .toolbar-btn {
     -fx-background-color: transparent;
     -fx-border-color: transparent;
+    -fx-border-width: 0;
     -fx-background-insets: 0;
-    -fx-min-width: 35;
-    -fx-pref-width: 35;
-    -fx-max-width: 35;
+    -fx-background-radius: 3px;
+    -fx-min-width: 31;
+    -fx-pref-width: 31;
+    -fx-max-width: 31;
 
-    -fx-min-height: 35;
-    -fx-pref-height: 35;
-    -fx-max-height: 35;
+    -fx-min-height: 31;
+    -fx-pref-height: 31;
+    -fx-max-height: 31;
     -fx-font-size: 14;
 }
 
 .toolbar-btn:hover {
-    -fx-background-color: rgba(0, 0, 0, 0.15);
+    -fx-background-color: rgb(226, 229, 233);
 }
 
 .toolbar-btn:pressed {
-    -fx-background-color: rgba(0, 0, 0, 0.25);
+    -fx-background-color: rgb(207, 213, 221);
 }
 
 .toolbar-btn.active {
     -fx-background-color: rgba(0, 120, 215, 0.34);
+}
+
+.voice-number {
+    -fx-font-family: "System";
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.separator:vertical {
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-width: 0;
+    -fx-min-width: 1px;
+    -fx-pref-width: 1px;
+    -fx-max-width: 1px;
+    -fx-snap-to-pixel: true;
+}
+
+.separator:vertical .line {
+    -fx-background-color: #ced1d4;
+    -fx-background-insets: 0;
+    -fx-border-width: 0;
+    -fx-padding: 0;
+    -fx-min-width: 1px;
+    -fx-pref-width: 1px;
+    -fx-max-width: 1px;
+    -fx-snap-to-pixel: true;
 }

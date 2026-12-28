@@ -2,8 +2,7 @@
 .menu-bar {
     -fx-background-color: #f2f3f5;
     -fx-padding: 2px 4px;
-    -fx-border-color: #dcdfe4;
-    -fx-border-width: 0 0 1px 0;
+    -fx-border-width: 0;
 }
 
 .menu-bar > .container > .menu-button {
