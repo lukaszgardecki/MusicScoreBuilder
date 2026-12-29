@@ -7,6 +7,7 @@ import org.example.musicscorebuilder.mainwindow.left.palette.barlines.BarLinesVi
 import org.example.musicscorebuilder.mainwindow.left.palette.beamproperties.BeamPropertiesView;
 import org.example.musicscorebuilder.mainwindow.left.palette.keysignatures.KeySignaturesView;
 import org.example.musicscorebuilder.mainwindow.left.palette.repeats.RepeatsView;
+import org.example.musicscorebuilder.mainwindow.left.palette.tempo.TempoView;
 import org.example.musicscorebuilder.mainwindow.left.palette.timesignatures.TimeSignaturesView;
 
 public class PaletteView extends ScrollPane {
@@ -15,16 +16,18 @@ public class PaletteView extends ScrollPane {
     private final TimeSignaturesView timeSignaturesView;
     private final BeamPropertiesView beamPropertiesView;
     private final RepeatsView repeatsView;
+    private final TempoView tempoView;
 
     public PaletteView(
             BarLinesView barLinesView, KeySignaturesView keySignaturesView, TimeSignaturesView timeSignaturesView,
-            BeamPropertiesView beamPropertiesView, RepeatsView repeatsView
+            BeamPropertiesView beamPropertiesView, RepeatsView repeatsView,  TempoView tempoView
     ) {
         this.barLinesView = barLinesView;
         this.keySignaturesView = keySignaturesView;
         this.timeSignaturesView = timeSignaturesView;
         this.beamPropertiesView = beamPropertiesView;
         this.repeatsView = repeatsView;
+        this.tempoView = tempoView;
 
         setFitToWidth(true);
         setStyle("-fx-background-color: transparent; -fx-background: #ffffff;");
@@ -36,7 +39,8 @@ public class PaletteView extends ScrollPane {
                 keySignaturesView,
                 timeSignaturesView,
                 repeatsView,
-                barLinesView
+                barLinesView,
+                tempoView
         );
 
         setContent(content);
