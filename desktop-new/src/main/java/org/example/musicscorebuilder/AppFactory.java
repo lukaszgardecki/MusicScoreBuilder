@@ -12,6 +12,8 @@ import org.example.musicscorebuilder.mainwindow.left.palette.PaletteController;
 import org.example.musicscorebuilder.mainwindow.left.palette.PaletteView;
 import org.example.musicscorebuilder.mainwindow.left.palette.barlines.BarLinesController;
 import org.example.musicscorebuilder.mainwindow.left.palette.barlines.BarLinesView;
+import org.example.musicscorebuilder.mainwindow.left.palette.keysignatures.KeySignaturesController;
+import org.example.musicscorebuilder.mainwindow.left.palette.keysignatures.KeySignaturesView;
 import org.example.musicscorebuilder.mainwindow.left.properties.PropertiesView;
 import org.example.musicscorebuilder.mainwindow.right.RightSidebarController;
 import org.example.musicscorebuilder.mainwindow.right.RightSidebarView;
@@ -63,12 +65,25 @@ public class AppFactory {
         return new Part<>(leftView, leftController);
     }
 
+//    private static Part<PaletteView, PaletteController> createPalette(EditorContext context) {
+//        BarLinesView barLinesView = new BarLinesView();
+//        BarLinesController barLinesController = new BarLinesController(barLinesView, context);
+//
+//        PaletteView paletteView = new PaletteView(barLinesView);
+//        PaletteController paletteController = new PaletteController(paletteView, context, barLinesController);
+//
+//        return new Part<>(paletteView, paletteController);
+//    }
+
     private static Part<PaletteView, PaletteController> createPalette(EditorContext context) {
         BarLinesView barLinesView = new BarLinesView();
         BarLinesController barLinesController = new BarLinesController(barLinesView, context);
 
-        PaletteView paletteView = new PaletteView(barLinesView);
-        PaletteController paletteController = new PaletteController(paletteView, context, barLinesController);
+        KeySignaturesView keySignaturesView = new KeySignaturesView();
+        KeySignaturesController keySignaturesController = new KeySignaturesController(keySignaturesView, context);
+
+        PaletteView paletteView = new PaletteView(barLinesView, keySignaturesView);
+        PaletteController paletteController = new PaletteController(paletteView, context, barLinesController, keySignaturesController);
 
         return new Part<>(paletteView, paletteController);
     }
