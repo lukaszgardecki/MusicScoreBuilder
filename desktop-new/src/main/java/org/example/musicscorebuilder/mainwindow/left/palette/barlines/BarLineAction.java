@@ -6,19 +6,22 @@ import java.util.function.Supplier;
 public enum BarLineAction {
     SINGLE(BarLineIcons::single),
     DOUBLE_LIGHT(BarLineIcons::doubleLight),
-    DOUBLE_HEAVY(BarLineIcons::doubleHeavy),
-    HEAVY(BarLineIcons::heavy),
-    FINAL(BarLineIcons::finalBar),
-    FINAL_REVERSED(BarLineIcons::finalReversed),
     REPEAT_LEFT(BarLineIcons::repeatLeft),
     REPEAT_RIGHT(BarLineIcons::repeatRight),
     REPEAT_BOTH(BarLineIcons::repeatBoth),
-    SHORTER(BarLineIcons::shorter),
-    SHORT(BarLineIcons::shortBar),
+
+    HEAVY(BarLineIcons::heavy),
+    DOUBLE_HEAVY(BarLineIcons::doubleHeavy),
+    FINAL_REVERSED(BarLineIcons::finalReversed),
+    FINAL(BarLineIcons::finalBar),
+    DASHED(BarLineIcons::dashed),
+
     TICK_SHORT(BarLineIcons::tickShort),
     TICK_LONG(BarLineIcons::tickLong),
+    SHORT(BarLineIcons::shortBar),
+    SHORTER(BarLineIcons::shorter),
     DOTTED(BarLineIcons::dotted),
-    DASHED(BarLineIcons::dashed),
+
     NONE(BarLineIcons::none);
 
     private final Supplier<Node> iconFactory;
