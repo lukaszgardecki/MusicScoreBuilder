@@ -16,6 +16,8 @@ import org.example.musicscorebuilder.mainwindow.left.palette.beamproperties.Beam
 import org.example.musicscorebuilder.mainwindow.left.palette.beamproperties.BeamPropertiesView;
 import org.example.musicscorebuilder.mainwindow.left.palette.keysignatures.KeySignaturesController;
 import org.example.musicscorebuilder.mainwindow.left.palette.keysignatures.KeySignaturesView;
+import org.example.musicscorebuilder.mainwindow.left.palette.layout.LayoutController;
+import org.example.musicscorebuilder.mainwindow.left.palette.layout.LayoutView;
 import org.example.musicscorebuilder.mainwindow.left.palette.repeats.RepeatsController;
 import org.example.musicscorebuilder.mainwindow.left.palette.repeats.RepeatsView;
 import org.example.musicscorebuilder.mainwindow.left.palette.tempo.TempoController;
@@ -80,9 +82,11 @@ public class AppFactory {
         BeamPropertiesView beamPropertiesView = new BeamPropertiesView();
         RepeatsView repeatsView = new RepeatsView();
         TempoView tempoView = new TempoView();
+        LayoutView layoutView = new LayoutView();
 
         PaletteView paletteView = new PaletteView(
-                barLinesView, keySignaturesView, timeSignaturesView, beamPropertiesView, repeatsView, tempoView
+                barLinesView, keySignaturesView, timeSignaturesView, beamPropertiesView,
+                repeatsView, tempoView, layoutView
         );
         PaletteController paletteController = new PaletteController(paletteView, context,
                 new BarLinesController(barLinesView, context),
@@ -90,7 +94,8 @@ public class AppFactory {
                 new TimeSignaturesController(timeSignaturesView, context),
                 new BeamPropertiesController(beamPropertiesView, context),
                 new RepeatsController(repeatsView, context),
-                new TempoController(tempoView, context)
+                new TempoController(tempoView, context),
+                new LayoutController(layoutView, context)
         );
 
         return new Part<>(paletteView, paletteController);
