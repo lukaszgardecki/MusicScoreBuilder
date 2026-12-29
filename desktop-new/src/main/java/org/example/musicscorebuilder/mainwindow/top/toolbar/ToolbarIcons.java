@@ -51,7 +51,25 @@ public final class ToolbarIcons {
         return pencil;
     }
 
-    public static Node note32() { return glyph("\uE1DB", 24, -2); }
+    public static Node note32() {
+        Font font = Font.font("Leland", 24);
+
+        Text base = new Text("\uE1D5");
+        base.setFont(font);
+        base.setBoundsType(TextBoundsType.VISUAL);
+
+        Text flag = new Text("\uE244");
+        flag.setFont(font);
+        flag.setBoundsType(TextBoundsType.VISUAL);
+
+        double stemX = base.getLayoutBounds().getMaxX();
+        double stemTopY = base.getLayoutBounds().getMinY();
+
+        flag.setLayoutX(stemX - 1.2);
+        flag.setLayoutY(stemTopY + 2.5);
+
+        return new Group(base, flag);
+    }
     public static Node note16() { return glyph("\uE1D9", 24, 0); }
     public static Node note8() { return glyph("\uE1D7", 24, 0); }
     public static Node note4() { return glyph("\uE1D5", 24, 0); }
