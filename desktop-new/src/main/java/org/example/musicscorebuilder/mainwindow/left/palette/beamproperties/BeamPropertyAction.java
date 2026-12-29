@@ -21,13 +21,6 @@ public enum BeamPropertyAction implements PaletteAction {
         this.iconFactory = iconFactory;
     }
 
-    @Override
-    public Node createIcon() {
-        return iconFactory.get();
-    }
-
-    @Override
-    public String getTooltip() {
-        return tooltip;
-    }
+    @Override public Node createIcon() { return iconFactory.get(); }
+    @Override public String getTooltip() { return tooltip; }
 }

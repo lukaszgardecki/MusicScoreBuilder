@@ -4,6 +4,7 @@ import org.example.musicscorebuilder.EditorContext;
 import org.example.musicscorebuilder.mainwindow.left.palette.barlines.BarLinesController;
 import org.example.musicscorebuilder.mainwindow.left.palette.beamproperties.BeamPropertiesController;
 import org.example.musicscorebuilder.mainwindow.left.palette.keysignatures.KeySignaturesController;
+import org.example.musicscorebuilder.mainwindow.left.palette.repeats.RepeatsController;
 import org.example.musicscorebuilder.mainwindow.left.palette.timesignatures.TimeSignaturesController;
 
 public class PaletteController {
@@ -13,12 +14,14 @@ public class PaletteController {
     private final KeySignaturesController keySignaturesController;
     private final TimeSignaturesController timeSignaturesController;
     private final BeamPropertiesController beamPropertiesController;
+    private final RepeatsController repeatsController;
 
     public PaletteController(PaletteView view, EditorContext context,
                              BarLinesController barLinesController,
                              KeySignaturesController keySignaturesController,
                              TimeSignaturesController timeSignaturesController,
-                             BeamPropertiesController beamPropertiesController
+                             BeamPropertiesController beamPropertiesController,
+                             RepeatsController repeatsController
     ) {
         this.view = view;
         this.context = context;
@@ -26,5 +29,6 @@ public class PaletteController {
         this.keySignaturesController = keySignaturesController;
         this.timeSignaturesController = timeSignaturesController;
         this.beamPropertiesController = beamPropertiesController;
+        this.repeatsController = repeatsController;
     }
 }

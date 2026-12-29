@@ -6,6 +6,7 @@ import javafx.scene.layout.VBox;
 import org.example.musicscorebuilder.mainwindow.left.palette.barlines.BarLinesView;
 import org.example.musicscorebuilder.mainwindow.left.palette.beamproperties.BeamPropertiesView;
 import org.example.musicscorebuilder.mainwindow.left.palette.keysignatures.KeySignaturesView;
+import org.example.musicscorebuilder.mainwindow.left.palette.repeats.RepeatsView;
 import org.example.musicscorebuilder.mainwindow.left.palette.timesignatures.TimeSignaturesView;
 
 public class PaletteView extends ScrollPane {
@@ -13,15 +14,17 @@ public class PaletteView extends ScrollPane {
     private final KeySignaturesView keySignaturesView;
     private final TimeSignaturesView timeSignaturesView;
     private final BeamPropertiesView beamPropertiesView;
+    private final RepeatsView repeatsView;
 
     public PaletteView(
             BarLinesView barLinesView, KeySignaturesView keySignaturesView, TimeSignaturesView timeSignaturesView,
-            BeamPropertiesView beamPropertiesView
+            BeamPropertiesView beamPropertiesView, RepeatsView repeatsView
     ) {
         this.barLinesView = barLinesView;
         this.keySignaturesView = keySignaturesView;
         this.timeSignaturesView = timeSignaturesView;
         this.beamPropertiesView = beamPropertiesView;
+        this.repeatsView = repeatsView;
 
         setFitToWidth(true);
         setStyle("-fx-background-color: transparent; -fx-background: #ffffff;");
@@ -32,6 +35,7 @@ public class PaletteView extends ScrollPane {
                 beamPropertiesView,
                 keySignaturesView,
                 timeSignaturesView,
+                repeatsView,
                 barLinesView
         );
 

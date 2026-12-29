@@ -16,6 +16,8 @@ import org.example.musicscorebuilder.mainwindow.left.palette.beamproperties.Beam
 import org.example.musicscorebuilder.mainwindow.left.palette.beamproperties.BeamPropertiesView;
 import org.example.musicscorebuilder.mainwindow.left.palette.keysignatures.KeySignaturesController;
 import org.example.musicscorebuilder.mainwindow.left.palette.keysignatures.KeySignaturesView;
+import org.example.musicscorebuilder.mainwindow.left.palette.repeats.RepeatsController;
+import org.example.musicscorebuilder.mainwindow.left.palette.repeats.RepeatsView;
 import org.example.musicscorebuilder.mainwindow.left.palette.timesignatures.TimeSignaturesController;
 import org.example.musicscorebuilder.mainwindow.left.palette.timesignatures.TimeSignaturesView;
 import org.example.musicscorebuilder.mainwindow.left.properties.PropertiesView;
@@ -74,13 +76,17 @@ public class AppFactory {
         KeySignaturesView keySignaturesView = new KeySignaturesView();
         TimeSignaturesView timeSignaturesView = new TimeSignaturesView();
         BeamPropertiesView beamPropertiesView = new BeamPropertiesView();
+        RepeatsView repeatsView = new RepeatsView();
 
-        PaletteView paletteView = new PaletteView(barLinesView, keySignaturesView, timeSignaturesView, beamPropertiesView);
+        PaletteView paletteView = new PaletteView(
+                barLinesView, keySignaturesView, timeSignaturesView, beamPropertiesView, repeatsView
+        );
         PaletteController paletteController = new PaletteController(paletteView, context,
                 new BarLinesController(barLinesView, context),
                 new KeySignaturesController(keySignaturesView, context),
                 new TimeSignaturesController(timeSignaturesView, context),
-                new BeamPropertiesController(beamPropertiesView, context)
+                new BeamPropertiesController(beamPropertiesView, context),
+                new RepeatsController(repeatsView, context)
         );
 
         return new Part<>(paletteView, paletteController);
