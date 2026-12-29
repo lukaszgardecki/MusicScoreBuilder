@@ -12,6 +12,8 @@ import org.example.musicscorebuilder.mainwindow.left.palette.PaletteController;
 import org.example.musicscorebuilder.mainwindow.left.palette.PaletteView;
 import org.example.musicscorebuilder.mainwindow.left.palette.barlines.BarLinesController;
 import org.example.musicscorebuilder.mainwindow.left.palette.barlines.BarLinesView;
+import org.example.musicscorebuilder.mainwindow.left.palette.beamproperties.BeamPropertiesController;
+import org.example.musicscorebuilder.mainwindow.left.palette.beamproperties.BeamPropertiesView;
 import org.example.musicscorebuilder.mainwindow.left.palette.keysignatures.KeySignaturesController;
 import org.example.musicscorebuilder.mainwindow.left.palette.keysignatures.KeySignaturesView;
 import org.example.musicscorebuilder.mainwindow.left.palette.timesignatures.TimeSignaturesController;
@@ -71,12 +73,14 @@ public class AppFactory {
         BarLinesView barLinesView = new BarLinesView();
         KeySignaturesView keySignaturesView = new KeySignaturesView();
         TimeSignaturesView timeSignaturesView = new TimeSignaturesView();
+        BeamPropertiesView beamPropertiesView = new BeamPropertiesView();
 
-        PaletteView paletteView = new PaletteView(barLinesView, keySignaturesView, timeSignaturesView);
+        PaletteView paletteView = new PaletteView(barLinesView, keySignaturesView, timeSignaturesView, beamPropertiesView);
         PaletteController paletteController = new PaletteController(paletteView, context,
                 new BarLinesController(barLinesView, context),
                 new KeySignaturesController(keySignaturesView, context),
-                new TimeSignaturesController(timeSignaturesView, context)
+                new TimeSignaturesController(timeSignaturesView, context),
+                new BeamPropertiesController(beamPropertiesView, context)
         );
 
         return new Part<>(paletteView, paletteController);
