@@ -1,36 +1,39 @@
 package org.example.musicscorebuilder.mainwindow.left.palette.barlines;
 
 import javafx.scene.Node;
+import org.example.musicscorebuilder.mainwindow.left.palette.PaletteAction;
+
 import java.util.function.Supplier;
 
-public enum BarLineAction {
-    SINGLE(BarLineIcons::single),
-    DOUBLE_LIGHT(BarLineIcons::doubleLight),
-    REPEAT_LEFT(BarLineIcons::repeatLeft),
-    REPEAT_RIGHT(BarLineIcons::repeatRight),
-    REPEAT_BOTH(BarLineIcons::repeatBoth),
+public enum BarLineAction implements PaletteAction {
+    SINGLE("Pojedyncza", BarLineIcons::single),
+    DOUBLE_LIGHT("Podwójna", BarLineIcons::doubleLight),
+    REPEAT_LEFT("Początek repetycji", BarLineIcons::repeatLeft),
+    REPEAT_RIGHT("Koniec repetycji", BarLineIcons::repeatRight),
+    REPEAT_BOTH("Koniec i początek repetycji", BarLineIcons::repeatBoth),
 
-    HEAVY(BarLineIcons::heavy),
-    DOUBLE_HEAVY(BarLineIcons::doubleHeavy),
-    FINAL_REVERSED(BarLineIcons::finalReversed),
-    FINAL(BarLineIcons::finalBar),
-    DASHED(BarLineIcons::dashed),
+    HEAVY("Gruba", BarLineIcons::heavy),
+    DOUBLE_HEAVY("Gruba podwójna", BarLineIcons::doubleHeavy),
+    FINAL_REVERSED("Odwrócona końcowa", BarLineIcons::finalReversed),
+    FINAL("Końcowa", BarLineIcons::finalBar),
+    DASHED("Kreskowana", BarLineIcons::dashed),
 
-    TICK_SHORT(BarLineIcons::tickShort),
-    TICK_LONG(BarLineIcons::tickLong),
-    SHORT(BarLineIcons::shortBar),
-    SHORTER(BarLineIcons::shorter),
-    DOTTED(BarLineIcons::dotted),
+    TICK_SHORT("Ptaszek 1", BarLineIcons::tickShort),
+    TICK_LONG("Ptaszek 2", BarLineIcons::tickLong),
+    SHORT("Krótka 1", BarLineIcons::shortBar),
+    SHORTER("Krótka 2", BarLineIcons::shorter),
+    DOTTED("Kropkowana", BarLineIcons::dotted),
 
-    NONE(BarLineIcons::none);
+    NONE("Brak", BarLineIcons::none);
 
+    private final String tooltip;
     private final Supplier<Node> iconFactory;
 
-    BarLineAction(Supplier<Node> iconFactory) {
+    BarLineAction(String tooltip, Supplier<Node> iconFactory) {
+        this.tooltip = tooltip;
         this.iconFactory = iconFactory;
     }
 
-    public Node createIcon() {
-        return iconFactory != null ? iconFactory.get() : null;
-    }
+    @Override public Node createIcon() { return iconFactory.get(); }
+    @Override public String getTooltip() { return tooltip; }
 }

@@ -8,6 +8,7 @@ import javafx.scene.control.TitledPane;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Priority;
+import org.example.musicscorebuilder.mainwindow.left.palette.PaletteTooltip;
 
 import java.util.function.Consumer;
 
@@ -64,6 +65,9 @@ public class BarLinesView extends TitledPane {
         button.setMaxWidth(Double.MAX_VALUE);
         button.setSnapToPixel(true);
         button.getStyleClass().add("palette-btn");
+
+        PaletteTooltip.install(button, action.getTooltip());
+
         button.setOnAction(e -> {
             if (onAction != null) {
                 onAction.accept(action);

@@ -250,3 +250,33 @@
     -fx-border-radius: 3px;
     -fx-background-color: #ffffff;
 }
+
+
+
+
+
+
+
+.palette-tooltip {
+    /* BRAK dropshadow tutaj! */
+    -fx-background-color: transparent;
+}
+
+.palette-tooltip-arrow {
+    -fx-fill: #f6f7f9;
+    -fx-stroke: #cfd4dc;
+    -fx-stroke-width: 1;
+}
+
+.palette-tooltip-label {
+    -fx-background-color: #f6f7f9;
+    -fx-border-color: #cfd4dc;
+    -fx-border-width: 1;
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+    -fx-padding: 6 10 6 10;
+    -fx-text-fill: #1a1a2e;
+    -fx-font-size: 12px;
+    -fx-translate-y: -1;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.16), 6, 0.1, 0, 2);
+}
