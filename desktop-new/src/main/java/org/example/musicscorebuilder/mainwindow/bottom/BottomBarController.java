@@ -1,6 +1,4 @@
-package org.example.musicscorebuilder.controller;
-
-import org.example.musicscorebuilder.ui.BottomBarView;
+package org.example.musicscorebuilder.mainwindow.bottom;
 
 public class BottomBarController {
     private BottomBarView view;

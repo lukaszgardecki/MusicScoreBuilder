@@ -1,4 +1,4 @@
-package org.example.musicscorebuilder.ui;
+package org.example.musicscorebuilder.mainwindow.center;
 
 import javafx.scene.layout.StackPane;
 

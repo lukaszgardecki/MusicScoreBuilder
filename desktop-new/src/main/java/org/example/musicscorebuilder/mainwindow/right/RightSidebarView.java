@@ -1,4 +1,4 @@
-package org.example.musicscorebuilder.ui;
+package org.example.musicscorebuilder.mainwindow.right;
 
 import javafx.scene.layout.Background;
 import javafx.scene.layout.VBox;

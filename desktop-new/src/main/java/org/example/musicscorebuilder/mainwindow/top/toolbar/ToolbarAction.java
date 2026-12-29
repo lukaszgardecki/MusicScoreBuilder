@@ -1,4 +1,4 @@
-package org.example.musicscorebuilder.ui;
+package org.example.musicscorebuilder.mainwindow.top.toolbar;
 
 import javafx.scene.Node;
 import java.util.function.Supplier;

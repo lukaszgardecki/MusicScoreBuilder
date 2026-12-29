@@ -1,8 +1,6 @@
-package org.example.musicscorebuilder.controller;
+package org.example.musicscorebuilder.mainwindow.top.menu;
 
 import org.example.musicscorebuilder.EditorContext;
-import org.example.musicscorebuilder.ui.MenuAction;
-import org.example.musicscorebuilder.ui.MenuBarView;
 
 public class MenuBarController {
     private MenuBarView view;

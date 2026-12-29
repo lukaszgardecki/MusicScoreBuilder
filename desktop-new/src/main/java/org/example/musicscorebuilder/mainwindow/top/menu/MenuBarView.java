@@ -1,4 +1,4 @@
-package org.example.musicscorebuilder.ui;
+package org.example.musicscorebuilder.mainwindow.top.menu;
 
 import javafx.scene.Node;
 import javafx.scene.control.Menu;

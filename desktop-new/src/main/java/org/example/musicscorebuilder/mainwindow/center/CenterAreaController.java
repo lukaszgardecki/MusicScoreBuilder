@@ -1,6 +1,4 @@
-package org.example.musicscorebuilder.controller;
-
-import org.example.musicscorebuilder.ui.CenterAreaView;
+package org.example.musicscorebuilder.mainwindow.center;
 
 public class CenterAreaController {
     private CenterAreaView view;

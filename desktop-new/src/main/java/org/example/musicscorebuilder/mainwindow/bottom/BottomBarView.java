@@ -1,4 +1,4 @@
-package org.example.musicscorebuilder.ui;
+package org.example.musicscorebuilder.mainwindow.bottom;
 
 import javafx.collections.ObservableList;
 import javafx.geometry.Insets;

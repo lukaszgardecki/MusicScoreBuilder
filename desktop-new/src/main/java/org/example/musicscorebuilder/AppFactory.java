@@ -1,7 +1,26 @@
 package org.example.musicscorebuilder;
 
-import org.example.musicscorebuilder.controller.*;
-import org.example.musicscorebuilder.ui.*;
+import org.example.musicscorebuilder.mainwindow.MainController;
+import org.example.musicscorebuilder.mainwindow.MainWindow;
+import org.example.musicscorebuilder.mainwindow.bottom.BottomBarController;
+import org.example.musicscorebuilder.mainwindow.bottom.BottomBarView;
+import org.example.musicscorebuilder.mainwindow.center.CenterAreaController;
+import org.example.musicscorebuilder.mainwindow.center.CenterAreaView;
+import org.example.musicscorebuilder.mainwindow.left.LeftSidebarController;
+import org.example.musicscorebuilder.mainwindow.left.LeftSidebarView;
+import org.example.musicscorebuilder.mainwindow.left.palette.PaletteController;
+import org.example.musicscorebuilder.mainwindow.left.palette.PaletteView;
+import org.example.musicscorebuilder.mainwindow.left.palette.barlines.BarLinesController;
+import org.example.musicscorebuilder.mainwindow.left.palette.barlines.BarLinesView;
+import org.example.musicscorebuilder.mainwindow.left.properties.PropertiesView;
+import org.example.musicscorebuilder.mainwindow.right.RightSidebarController;
+import org.example.musicscorebuilder.mainwindow.right.RightSidebarView;
+import org.example.musicscorebuilder.mainwindow.top.TopBarController;
+import org.example.musicscorebuilder.mainwindow.top.TopBarView;
+import org.example.musicscorebuilder.mainwindow.top.menu.MenuBarController;
+import org.example.musicscorebuilder.mainwindow.top.menu.MenuBarView;
+import org.example.musicscorebuilder.mainwindow.top.toolbar.ToolbarController;
+import org.example.musicscorebuilder.mainwindow.top.toolbar.ToolbarView;
 
 public class AppFactory {
 
@@ -10,25 +29,64 @@ public class AppFactory {
     public static AppComponents createAppComponents() {
         EditorContext context = new EditorContext();
 
-        ToolbarView toolbarView = new ToolbarView();
+        var top = createTopBar(context);
+        var left = createLeftSidebar(context);
+        var center = createCenterArea();
+        var right = createRightSidebar();
+        var bottom = createBottomBar();
+
+        return new AppComponents(
+                new MainController(top.controller(), left.controller(), center.controller(), right.controller(), bottom.controller()),
+                new MainWindow(top.view(), left.view(), center.view(), right.view(), bottom.view())
+        );
+    }
+
+    private static Part<TopBarView, TopBarController> createTopBar(EditorContext context) {
         MenuBarView menuBarView = new MenuBarView();
+        ToolbarView toolbarView = new ToolbarView();
         TopBarView topView = new TopBarView(menuBarView, toolbarView);
-        LeftSidebarView leftView = new LeftSidebarView();
-        CenterAreaView centerView = new CenterAreaView();
-        RightSidebarView rightView = new RightSidebarView();
-        BottomBarView bottomView = new BottomBarView();
 
         MenuBarController menuBarController = new MenuBarController(menuBarView, context);
         ToolbarController toolbarController = new ToolbarController(toolbarView, context);
         TopBarController topController = new TopBarController(topView, menuBarController, toolbarController);
-        LeftSidebarController leftController = new LeftSidebarController(leftView);
-        CenterAreaController centerController = new CenterAreaController(centerView);
-        RightSidebarController rightController = new RightSidebarController(rightView);
-        BottomBarController bottomController = new BottomBarController(bottomView);
 
-        return new AppComponents(
-                new MainController(topController, leftController, centerController, rightController, bottomController),
-                new MainWindow(topView, leftView, centerView, rightView, bottomView)
-        );
+        return new Part<>(topView, topController);
     }
+
+    private static Part<LeftSidebarView, LeftSidebarController> createLeftSidebar(EditorContext context) {
+        var palette = createPalette(context);
+        PropertiesView propertiesView = new PropertiesView();
+
+        LeftSidebarView leftView = new LeftSidebarView(palette.view(), propertiesView);
+        LeftSidebarController leftController = new LeftSidebarController(leftView, palette.controller());
+
+        return new Part<>(leftView, leftController);
+    }
+
+    private static Part<PaletteView, PaletteController> createPalette(EditorContext context) {
+        BarLinesView barLinesView = new BarLinesView();
+        BarLinesController barLinesController = new BarLinesController(barLinesView, context);
+
+        PaletteView paletteView = new PaletteView(barLinesView);
+        PaletteController paletteController = new PaletteController(paletteView, context, barLinesController);
+
+        return new Part<>(paletteView, paletteController);
+    }
+
+    private static Part<CenterAreaView, CenterAreaController> createCenterArea() {
+        CenterAreaView view = new CenterAreaView();
+        return new Part<>(view, new CenterAreaController(view));
+    }
+
+    private static Part<RightSidebarView, RightSidebarController> createRightSidebar() {
+        RightSidebarView view = new RightSidebarView();
+        return new Part<>(view, new RightSidebarController(view));
+    }
+
+    private static Part<BottomBarView, BottomBarController> createBottomBar() {
+        BottomBarView view = new BottomBarView();
+        return new Part<>(view, new BottomBarController(view));
+    }
+
+    private record Part<V, C>(V view, C controller) {}
 }

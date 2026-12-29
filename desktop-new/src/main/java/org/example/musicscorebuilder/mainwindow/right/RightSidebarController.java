@@ -1,6 +1,4 @@
-package org.example.musicscorebuilder.controller;
-
-import org.example.musicscorebuilder.ui.RightSidebarView;
+package org.example.musicscorebuilder.mainwindow.right;
 
 public class RightSidebarController {
     private RightSidebarView view;

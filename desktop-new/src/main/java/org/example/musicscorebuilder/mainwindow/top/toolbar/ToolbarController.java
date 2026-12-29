@@ -1,8 +1,6 @@
-package org.example.musicscorebuilder.controller;
+package org.example.musicscorebuilder.mainwindow.top.toolbar;
 
 import org.example.musicscorebuilder.EditorContext;
-import org.example.musicscorebuilder.ui.ToolbarAction;
-import org.example.musicscorebuilder.ui.ToolbarView;
 
 public class ToolbarController {
     private final ToolbarView view;

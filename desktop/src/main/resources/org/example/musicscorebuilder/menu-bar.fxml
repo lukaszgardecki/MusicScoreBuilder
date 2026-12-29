@@ -6,7 +6,7 @@
 <MenuBar fx:id="menuBar"
         xmlns="http://javafx.com/javafx"
         xmlns:fx="http://javafx.com/fxml"
-        fx:controller="org.example.musicscorebuilder.controller.MenuBarController">
+        fx:controller="org.example.musicscorebuilder.top.MenuBarController">
 
     <Menu text="Plik">
         <MenuItem text="_Nowy..." accelerator="Ctrl+N" onAction="#handleNew">

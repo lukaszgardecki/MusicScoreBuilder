@@ -4,8 +4,8 @@ import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
-import org.example.musicscorebuilder.controller.MainController;
-import org.example.musicscorebuilder.ui.MainWindow;
+import org.example.musicscorebuilder.mainwindow.MainController;
+import org.example.musicscorebuilder.mainwindow.MainWindow;
 
 import java.util.Objects;
 
@@ -25,7 +25,7 @@ public class MusicScoreBuilder extends Application {
         Scene scene = new Scene(mainWindow);
         scene.getStylesheets().addAll(
 //                Objects.requireNonNull(getClass().getResource("/styles/center.css")).toExternalForm(),
-//                Objects.requireNonNull(getClass().getResource("/styles/left.css")).toExternalForm(),
+                Objects.requireNonNull(getClass().getResource("/styles/left.css")).toExternalForm(),
 //                Objects.requireNonNull(getClass().getResource("/styles/right.css")).toExternalForm(),
 //                Objects.requireNonNull(getClass().getResource("/styles/forms.css")).toExternalForm(),
                 Objects.requireNonNull(getClass().getResource("/styles/toolbar.css")).toExternalForm(),

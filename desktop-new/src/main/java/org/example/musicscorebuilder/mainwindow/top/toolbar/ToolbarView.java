@@ -1,4 +1,4 @@
-package org.example.musicscorebuilder.ui;
+package org.example.musicscorebuilder.mainwindow.top.toolbar;
 
 import javafx.geometry.Orientation;
 import javafx.scene.control.Button;
@@ -8,7 +8,7 @@ import javafx.scene.control.ToolBar;
 
 import java.util.function.Consumer;
 
-import static org.example.musicscorebuilder.ui.ToolbarAction.*;
+import static org.example.musicscorebuilder.mainwindow.top.toolbar.ToolbarAction.*;
 
 public class ToolbarView extends ToolBar {
     private Consumer<ToolbarAction> onAction;

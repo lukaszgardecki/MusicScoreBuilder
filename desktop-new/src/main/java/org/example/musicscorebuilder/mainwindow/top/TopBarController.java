@@ -1,6 +1,7 @@
-package org.example.musicscorebuilder.controller;
+package org.example.musicscorebuilder.mainwindow.top;
 
-import org.example.musicscorebuilder.ui.TopBarView;
+import org.example.musicscorebuilder.mainwindow.top.menu.MenuBarController;
+import org.example.musicscorebuilder.mainwindow.top.toolbar.ToolbarController;
 
 public class TopBarController {
     private TopBarView view;
