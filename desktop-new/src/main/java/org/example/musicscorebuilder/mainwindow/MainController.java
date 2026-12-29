@@ -9,8 +9,15 @@ import org.example.musicscorebuilder.mainwindow.top.TopBarController;
 public class MainController {
 
     public MainController(
-            TopBarController top, LeftSidebarController left, CenterAreaController center, RightSidebarController right, BottomBarController bottom
+            TopBarController top,
+            LeftSidebarController left,
+            CenterAreaController center,
+            RightSidebarController right,
+            BottomBarController bottom
     ) {
-
+        center.setOnCursorMoved(
+                bottom::updateCursorPosition,
+                bottom::clearCursorPosition
+        );
     }
 }
