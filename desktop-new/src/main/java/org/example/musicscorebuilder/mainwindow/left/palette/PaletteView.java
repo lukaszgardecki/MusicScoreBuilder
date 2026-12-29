@@ -1,7 +1,6 @@
 package org.example.musicscorebuilder.mainwindow.left.palette;
 
 import javafx.geometry.Insets;
-import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.VBox;
 import org.example.musicscorebuilder.mainwindow.left.palette.barlines.BarLinesView;
 import org.example.musicscorebuilder.mainwindow.left.palette.beamproperties.BeamPropertiesView;
@@ -11,7 +10,7 @@ import org.example.musicscorebuilder.mainwindow.left.palette.repeats.RepeatsView
 import org.example.musicscorebuilder.mainwindow.left.palette.tempo.TempoView;
 import org.example.musicscorebuilder.mainwindow.left.palette.timesignatures.TimeSignaturesView;
 
-public class PaletteView extends ScrollPane {
+public class PaletteView extends OverlayScrollPane {
     private final BarLinesView barLinesView;
     private final KeySignaturesView keySignaturesView;
     private final TimeSignaturesView timeSignaturesView;
@@ -22,8 +21,17 @@ public class PaletteView extends ScrollPane {
 
     public PaletteView(
             BarLinesView barLinesView, KeySignaturesView keySignaturesView, TimeSignaturesView timeSignaturesView,
-            BeamPropertiesView beamPropertiesView, RepeatsView repeatsView,  TempoView tempoView, LayoutView layoutView
+            BeamPropertiesView beamPropertiesView, RepeatsView repeatsView, TempoView tempoView, LayoutView layoutView
     ) {
+        super(createContent(
+                beamPropertiesView,
+                keySignaturesView,
+                timeSignaturesView,
+                repeatsView,
+                barLinesView,
+                tempoView,
+                layoutView
+        ));
         this.barLinesView = barLinesView;
         this.keySignaturesView = keySignaturesView;
         this.timeSignaturesView = timeSignaturesView;
@@ -31,10 +39,17 @@ public class PaletteView extends ScrollPane {
         this.repeatsView = repeatsView;
         this.tempoView = tempoView;
         this.layoutView = layoutView;
+    }
 
-        setFitToWidth(true);
-        setStyle("-fx-background-color: transparent; -fx-background: #ffffff;");
-
+    private static VBox createContent(
+            BeamPropertiesView beamPropertiesView,
+            KeySignaturesView keySignaturesView,
+            TimeSignaturesView timeSignaturesView,
+            RepeatsView repeatsView,
+            BarLinesView barLinesView,
+            TempoView tempoView,
+            LayoutView layoutView
+    ) {
         VBox content = new VBox(10);
         content.setPadding(new Insets(10));
         content.getChildren().addAll(
@@ -46,7 +61,6 @@ public class PaletteView extends ScrollPane {
                 tempoView,
                 layoutView
         );
-
-        setContent(content);
+        return content;
     }
 }

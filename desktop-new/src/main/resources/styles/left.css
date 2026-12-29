@@ -12,6 +12,7 @@
     -fx-background-color: #eef1f5;
     -fx-border-color: #dcdfe6;
     -fx-border-width: 0 0 1px 0;
+    -fx-border-insets: 0;
 }
 
 .tab-pane > .tab-header-area > .headers-region {
@@ -47,8 +48,15 @@
     -fx-background-color: #ffffff;
     -fx-background-insets: 0;
     -fx-background-radius: 0;
-    -fx-border-color: #dcdfe6;
-    -fx-border-width: 0 1px 0 0;
+    -fx-border-color: transparent #dcdfe6 #ffffff transparent;
+    -fx-border-width: 0 1px 1px 0;
+    -fx-border-insets: 0;
+}
+
+.tab-pane > .tab-content-area {
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-background-color: #ffffff;
 }
 
 .tab-pane .tab .tab-label {
@@ -279,4 +287,81 @@
     -fx-font-size: 12px;
     -fx-translate-y: -1;
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.16), 6, 0.1, 0, 2);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Ukrywa domyślny scrollbar wewnątrz ScrollPane, żeby nie zabierał szerokości */
+.overlay-scroll-pane {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+    -fx-border-color: transparent;
+}
+
+.overlay-scroll-pane > .viewport {
+    -fx-background-color: #ffffff;
+}
+
+.overlay-scroll-pane > .scroll-bar:vertical {
+    -fx-pref-width: 0;
+    -fx-max-width: 0;
+    -fx-opacity: 0;
+    -fx-padding: 0;
+}
+
+/* Nakładany scrollbar – cieńszy i bardziej przezroczysty */
+.overlay-scrollbar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 8px;
+    -fx-padding: 2px 0 2px 0;
+    -fx-translate-x: -2px;
+}
+
+.overlay-scrollbar:vertical .track,
+.overlay-scrollbar:vertical .track-background {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.overlay-scrollbar:vertical .thumb {
+    -fx-background-color: rgba(120, 125, 135, 0.35);
+    -fx-background-radius: 4px;
+    -fx-background-insets: 0;
+}
+
+.overlay-scrollbar:vertical .thumb:hover {
+    -fx-background-color: rgba(95, 100, 110, 0.60);
+}
+
+.overlay-scrollbar:vertical .thumb:pressed {
+    -fx-background-color: rgba(70, 75, 85, 0.80);
+}
+
+.overlay-scrollbar:vertical .increment-button,
+.overlay-scrollbar:vertical .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-pref-height: 0;
+    -fx-max-height: 0;
+}
+
+.overlay-scrollbar:vertical .increment-arrow,
+.overlay-scrollbar:vertical .decrement-arrow {
+    -fx-shape: "";
+    -fx-padding: 0;
 }
