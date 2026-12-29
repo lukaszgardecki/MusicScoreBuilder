@@ -9,9 +9,9 @@
 }
 
 .tab-pane > .tab-header-area > .tab-header-background {
-    -fx-background-color: #eef1f5;
-    -fx-border-color: #dcdfe6;
-    -fx-border-width: 0 0 1px 0;
+    -fx-background-color: #e6e9ed;
+    -fx-border-color: #d4d7de;
+    -fx-border-width: 0 1px 1px 0;
     -fx-border-insets: 0;
 }
 
@@ -20,47 +20,48 @@
 }
 
 .tab-pane .focus-indicator {
-    -fx-border-color: transparent !important;
-    -fx-border-width: 0 !important;
-    -fx-padding: 0 !important;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 0;
 }
 
 .tab-pane .tab:focused {
-    -fx-focus-color: transparent !important;
-    -fx-faint-focus-color: transparent !important;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
 }
 
 .tab-pane > .tab-header-area > .headers-region > .tab {
-    -fx-background-color: #e4e7eb;
+    -fx-background-color: #e6e9ed;
     -fx-background-insets: 0;
     -fx-background-radius: 0;
     -fx-padding: 0 16px;
     -fx-cursor: hand;
-    -fx-border-color: #dcdfe6;
-    -fx-border-width: 0 1px 1px 0;
-}
-
-.tab-pane > .tab-header-area > .headers-region > .tab:hover {
-    -fx-background-color: #eaeef3;
-}
-
-.tab-pane > .tab-header-area > .headers-region > .tab:selected {
-    -fx-background-color: #ffffff;
-    -fx-background-insets: 0;
-    -fx-background-radius: 0;
-    -fx-border-color: transparent #dcdfe6 #ffffff transparent;
+    -fx-border-color: #d4d7de;
     -fx-border-width: 0 1px 1px 0;
     -fx-border-insets: 0;
 }
 
+.tab-pane > .tab-header-area > .headers-region > .tab:hover {
+    -fx-background-color: #e6e9ee;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab:selected {
+    -fx-background-color: #f5f5f6;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-border-color: transparent #d4d7de #f5f5f6 #d4d7de;
+    -fx-border-width: 0 1px 1px 1px;
+    -fx-border-insets: 0;
+}
+
 .tab-pane > .tab-content-area {
-    -fx-border-color: transparent;
-    -fx-border-width: 0;
-    -fx-background-color: #ffffff;
+    -fx-background-color: #f5f5f6;
+    -fx-border-color: #d4d7de;
+    -fx-border-width: 0 1px 0 0;
 }
 
 .tab-pane .tab .tab-label {
-    -fx-text-fill: #606266;
+    -fx-text-fill: #2c2e33;
     -fx-font-size: 13px;
     -fx-font-weight: normal;
     -fx-alignment: CENTER;
@@ -100,7 +101,7 @@
 }
 
 .palette-grid {
-    -fx-background-color: #ffffff;
+    -fx-background-color: #f5f5f6;
     -fx-padding: 0;
     -fx-border-color: rgba(208, 208, 208, 0.51);
     -fx-border-width: 1px;
@@ -314,7 +315,7 @@
 }
 
 .overlay-scroll-pane > .viewport {
-    -fx-background-color: #ffffff;
+    -fx-background-color: #f5f5f6;
 }
 
 .overlay-scroll-pane > .scroll-bar:vertical {
