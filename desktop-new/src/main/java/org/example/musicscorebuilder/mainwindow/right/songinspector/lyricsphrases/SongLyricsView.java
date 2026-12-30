@@ -9,7 +9,7 @@ public class SongLyricsView extends TitledPane {
 
     public SongLyricsView(){
         setText("Słowa i zwrotki");
-        setExpanded(true);
+        setExpanded(false);
     }
 
     public void setOnAction(Consumer<SongLyricsAction> onAction) {

@@ -9,7 +9,7 @@ public class SongTranspositionView extends TitledPane {
 
     public SongTranspositionView(){
         setText("Transpozycja");
-        setExpanded(true);
+        setExpanded(false);
     }
 
     public void setOnAction(Consumer<SongTranspositionAction> onAction) {

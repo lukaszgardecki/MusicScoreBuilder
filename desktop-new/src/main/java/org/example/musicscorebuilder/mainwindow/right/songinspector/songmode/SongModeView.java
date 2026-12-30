@@ -9,7 +9,7 @@ public class SongModeView extends TitledPane {
 
     public SongModeView(){
         setText("Tryb piosenki");
-        setExpanded(true);
+        setExpanded(false);
     }
 
     public void setOnAction(Consumer<SongModeAction> onAction) {
