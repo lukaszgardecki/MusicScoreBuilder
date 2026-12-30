@@ -27,6 +27,9 @@ import org.example.musicscorebuilder.mainwindow.left.palette.timesignatures.Time
 import org.example.musicscorebuilder.mainwindow.left.properties.PropertiesView;
 import org.example.musicscorebuilder.mainwindow.right.RightSidebarController;
 import org.example.musicscorebuilder.mainwindow.right.RightSidebarView;
+import org.example.musicscorebuilder.mainwindow.right.fileexplorer.FileExplorerController;
+import org.example.musicscorebuilder.mainwindow.right.fileexplorer.FileExplorerView;
+import org.example.musicscorebuilder.mainwindow.right.songinspector.SongInspectorView;
 import org.example.musicscorebuilder.mainwindow.top.TopBarController;
 import org.example.musicscorebuilder.mainwindow.top.TopBarView;
 import org.example.musicscorebuilder.mainwindow.top.menu.MenuBarController;
@@ -43,9 +46,9 @@ public class AppFactory {
 
         var top = createTopBar(context);
         var left = createLeftSidebar(context);
-        var center = createCenterArea();
-        var right = createRightSidebar();
-        var bottom = createBottomBar();
+        var center = createCenterArea(context);
+        var right = createRightSidebar(context);
+        var bottom = createBottomBar(context);
 
         return new AppComponents(
                 new MainController(top.controller(), left.controller(), center.controller(), right.controller(), bottom.controller()),
@@ -101,19 +104,26 @@ public class AppFactory {
         return new Part<>(paletteView, paletteController);
     }
 
-    private static Part<CenterAreaView, CenterAreaController> createCenterArea() {
+    private static Part<CenterAreaView, CenterAreaController> createCenterArea(EditorContext context) {
         CenterAreaView view = new CenterAreaView();
-        return new Part<>(view, new CenterAreaController(view));
+        return new Part<>(view, new CenterAreaController(view, context));
     }
 
-    private static Part<RightSidebarView, RightSidebarController> createRightSidebar() {
-        RightSidebarView view = new RightSidebarView();
-        return new Part<>(view, new RightSidebarController(view));
+    private static Part<RightSidebarView, RightSidebarController> createRightSidebar(EditorContext context) {
+        SongInspectorView songInspectorView = new SongInspectorView();
+        FileExplorerView fileExplorerView = new FileExplorerView();
+        RightSidebarView view = new RightSidebarView(songInspectorView, fileExplorerView);
+
+
+        RightSidebarController rightSidebarController = new RightSidebarController(view, context,
+                new FileExplorerController(fileExplorerView, context)
+        );
+        return new Part<>(view, rightSidebarController);
     }
 
-    private static Part<BottomBarView, BottomBarController> createBottomBar() {
+    private static Part<BottomBarView, BottomBarController> createBottomBar(EditorContext context) {
         BottomBarView view = new BottomBarView();
-        return new Part<>(view, new BottomBarController(view));
+        return new Part<>(view, new BottomBarController(view, context));
     }
 
     private record Part<V, C>(V view, C controller) {}

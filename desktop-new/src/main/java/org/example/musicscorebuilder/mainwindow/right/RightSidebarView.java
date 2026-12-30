@@ -1,13 +1,22 @@
 package org.example.musicscorebuilder.mainwindow.right;
 
-import javafx.scene.layout.Background;
-import javafx.scene.layout.VBox;
-import javafx.scene.paint.Color;
+import javafx.geometry.Orientation;
+import javafx.scene.control.SplitPane;
+import org.example.musicscorebuilder.mainwindow.right.fileexplorer.FileExplorerView;
+import org.example.musicscorebuilder.mainwindow.right.songinspector.SongInspectorView;
 
-public class RightSidebarView extends VBox {
+public class RightSidebarView extends SplitPane {
+    private final SongInspectorView songInspectorView;
+    private final FileExplorerView fileExplorerView;
 
-    public RightSidebarView() {
-        setPrefWidth(300);
-        setBackground(Background.fill(Color.RED));
+    public RightSidebarView(SongInspectorView songInspectorView, FileExplorerView fileExplorerView) {
+        this.songInspectorView = songInspectorView;
+        this.fileExplorerView = fileExplorerView;
+
+        setOrientation(Orientation.VERTICAL);
+        setDividerPositions(0.45);
+        getStyleClass().add("right-sidebar");
+
+        getItems().addAll(songInspectorView, fileExplorerView);
     }
 }

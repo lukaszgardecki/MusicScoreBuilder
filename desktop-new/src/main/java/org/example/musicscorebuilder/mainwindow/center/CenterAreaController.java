@@ -1,12 +1,16 @@
 package org.example.musicscorebuilder.mainwindow.center;
 
+import org.example.musicscorebuilder.EditorContext;
+
 import java.util.function.BiConsumer;
 
 public class CenterAreaController {
     private final CenterAreaView view;
+    private final EditorContext context;
 
-    public CenterAreaController(CenterAreaView view) {
+    public CenterAreaController(CenterAreaView view,  EditorContext context) {
         this.view = view;
+        this.context = context;
     }
 
     public void setOnCursorMoved(BiConsumer<Double, Double> onMove, Runnable onExit) {
