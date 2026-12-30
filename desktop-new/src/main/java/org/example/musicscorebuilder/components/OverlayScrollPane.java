@@ -1,4 +1,4 @@
-package org.example.musicscorebuilder.mainwindow.left.palette;
+package org.example.musicscorebuilder.components;
 
 import javafx.animation.FadeTransition;
 import javafx.animation.PauseTransition;

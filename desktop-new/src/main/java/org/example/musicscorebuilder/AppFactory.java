@@ -29,7 +29,16 @@ import org.example.musicscorebuilder.mainwindow.right.RightSidebarController;
 import org.example.musicscorebuilder.mainwindow.right.RightSidebarView;
 import org.example.musicscorebuilder.mainwindow.right.fileexplorer.FileExplorerController;
 import org.example.musicscorebuilder.mainwindow.right.fileexplorer.FileExplorerView;
+import org.example.musicscorebuilder.mainwindow.right.songinspector.SongInspectorController;
 import org.example.musicscorebuilder.mainwindow.right.songinspector.SongInspectorView;
+import org.example.musicscorebuilder.mainwindow.right.songinspector.lyricsphrases.SongLyricsController;
+import org.example.musicscorebuilder.mainwindow.right.songinspector.lyricsphrases.SongLyricsView;
+import org.example.musicscorebuilder.mainwindow.right.songinspector.songinfo.SongInfoController;
+import org.example.musicscorebuilder.mainwindow.right.songinspector.songinfo.SongInfoView;
+import org.example.musicscorebuilder.mainwindow.right.songinspector.songmode.SongModeController;
+import org.example.musicscorebuilder.mainwindow.right.songinspector.songmode.SongModeView;
+import org.example.musicscorebuilder.mainwindow.right.songinspector.songtransposition.SongTranspositionController;
+import org.example.musicscorebuilder.mainwindow.right.songinspector.songtransposition.SongTranspositionView;
 import org.example.musicscorebuilder.mainwindow.top.TopBarController;
 import org.example.musicscorebuilder.mainwindow.top.TopBarView;
 import org.example.musicscorebuilder.mainwindow.top.menu.MenuBarController;
@@ -110,12 +119,21 @@ public class AppFactory {
     }
 
     private static Part<RightSidebarView, RightSidebarController> createRightSidebar(EditorContext context) {
-        SongInspectorView songInspectorView = new SongInspectorView();
+        SongInfoView songInfoView = new SongInfoView();
+        SongTranspositionView songTranspositionView = new SongTranspositionView();
+        SongModeView songModeView = new SongModeView();
+        SongLyricsView songLyricsView = new SongLyricsView();
+        SongInspectorView songInspectorView = new SongInspectorView(songInfoView, songTranspositionView, songModeView, songLyricsView);
         FileExplorerView fileExplorerView = new FileExplorerView();
         RightSidebarView view = new RightSidebarView(songInspectorView, fileExplorerView);
 
-
         RightSidebarController rightSidebarController = new RightSidebarController(view, context,
+                new SongInspectorController(songInspectorView, context,
+                        new SongInfoController(songInfoView, context),
+                        new SongTranspositionController(songTranspositionView, context),
+                        new SongModeController(songModeView, context),
+                        new SongLyricsController(songLyricsView, context)
+                ),
                 new FileExplorerController(fileExplorerView, context)
         );
         return new Part<>(view, rightSidebarController);

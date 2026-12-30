@@ -2,6 +2,7 @@ package org.example.musicscorebuilder.mainwindow.left.palette;
 
 import javafx.geometry.Insets;
 import javafx.scene.layout.VBox;
+import org.example.musicscorebuilder.components.OverlayScrollPane;
 import org.example.musicscorebuilder.mainwindow.left.palette.barlines.BarLinesView;
 import org.example.musicscorebuilder.mainwindow.left.palette.beamproperties.BeamPropertiesView;
 import org.example.musicscorebuilder.mainwindow.left.palette.keysignatures.KeySignaturesView;
