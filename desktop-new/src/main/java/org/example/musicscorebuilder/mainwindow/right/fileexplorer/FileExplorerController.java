@@ -129,7 +129,7 @@ public class FileExplorerController {
                 "Nowa pieśń",
                 "Utwórz nową pieśń",
                 "Podaj nazwę pliku:",
-                "np. nowa_piesn.txt",
+                "np. Nowa Piosenka",
                 "Utwórz"
         ).ifPresent(name -> {
             Path newFile = parentDir.resolve(name);

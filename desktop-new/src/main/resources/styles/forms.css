@@ -43,3 +43,52 @@
     -fx-border-color: #94a3b8;
     -fx-effect: dropshadow(gaussian, rgba(148, 163, 184, 0.25), 4, 0, 0, 0);
 }
+
+
+
+/* Transpozycja */
+.transposition-key-label {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 6px;
+    -fx-border-color: #e5e7eb;
+    -fx-border-radius: 6px;
+    -fx-padding: 6px 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #111827;
+}
+
+.transposition-value-label {
+    -fx-padding: 0 6px 0 0;
+    -fx-text-fill: #111827;
+    -fx-font-size: 13px;
+}
+
+.transposition-step-btn {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 6px;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-min-width: 30px;
+    -fx-pref-width: 30px;
+    -fx-min-height: 30px;
+    -fx-pref-height: 30px;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+}
+
+.transposition-step-btn.key-step-btn {
+    -fx-background-color: #e5e7eb;
+    -fx-border-color: #d1d5db;
+}
+
+.transposition-step-btn.minus-btn {
+    -fx-border-color: #fecaca;
+    -fx-text-fill: #ef4444;
+    -fx-font-weight: bold;
+}
+
+.transposition-step-btn.plus-btn {
+    -fx-border-color: #bbf7d0;
+    -fx-text-fill: #16a34a;
+    -fx-font-weight: bold;
+}
