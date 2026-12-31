@@ -26,5 +26,18 @@ public class SongInspectorController {
         this.songTranspositionController = songTranspositionController;
         this.songModeController = songModeController;
         this.songLyricsController = songLyricsController;
+
+        refreshFromContext();
+    }
+
+    public void refreshFromContext() {
+//        boolean available = editorContext.getScore() != null;
+        boolean available = true;
+        view.setScoreAvailable(available);
+
+        songInfoController.refreshFromContext();
+        songTranspositionController.refreshFromContext();
+//        songModeController.refreshFromContext();
+//        songLyricsController.refreshFromContext();
     }
 }
