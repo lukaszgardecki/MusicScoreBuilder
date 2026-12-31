@@ -68,13 +68,11 @@ public class SongTranspositionView extends TitledPane {
 
             maxUpCheck.setSelected(maxUpEnabled);
             maxUpValueLabel.setText(maxUpSemitones != null ? maxUpSemitones + " półt." : "—");
-            maxUpMinusBtn.setDisable(!maxUpEnabled);
-            maxUpPlusBtn.setDisable(!maxUpEnabled);
+            setMaxUpControlsEnabled(maxUpEnabled);
 
             maxDownCheck.setSelected(maxDownEnabled);
             maxDownValueLabel.setText(maxDownSemitones != null ? maxDownSemitones + " półt." : "—");
-            maxDownMinusBtn.setDisable(!maxDownEnabled);
-            maxDownPlusBtn.setDisable(!maxDownEnabled);
+            setMaxDownControlsEnabled(maxDownEnabled);
         } finally {
             updatingFromModel = false;
         }
@@ -132,6 +130,8 @@ public class SongTranspositionView extends TitledPane {
         nextKeyBtn.setOnAction(e -> emit(SongTranspositionAction.NEXT_DEFAULT_KEY));
 
         maxUpCheck.selectedProperty().addListener((obs, oldV, newV) -> {
+            boolean enabled = Boolean.TRUE.equals(newV);
+            setMaxUpControlsEnabled(enabled);
             if (!updatingFromModel) {
                 emit(SongTranspositionAction.MAX_UP_TOGGLED);
             }
@@ -140,6 +140,8 @@ public class SongTranspositionView extends TitledPane {
         maxUpPlusBtn.setOnAction(e -> emit(SongTranspositionAction.MAX_UP_INCREMENT));
 
         maxDownCheck.selectedProperty().addListener((obs, oldV, newV) -> {
+            boolean enabled = Boolean.TRUE.equals(newV);
+            setMaxDownControlsEnabled(enabled);
             if (!updatingFromModel) {
                 emit(SongTranspositionAction.MAX_DOWN_TOGGLED);
             }
@@ -152,5 +154,15 @@ public class SongTranspositionView extends TitledPane {
         if (!updatingFromModel && onAction != null) {
             onAction.accept(action);
         }
+    }
+
+    private void setMaxUpControlsEnabled(boolean enabled) {
+        maxUpMinusBtn.setDisable(!enabled);
+        maxUpPlusBtn.setDisable(!enabled);
+    }
+
+    private void setMaxDownControlsEnabled(boolean enabled) {
+        maxDownMinusBtn.setDisable(!enabled);
+        maxDownPlusBtn.setDisable(!enabled);
     }
 }
