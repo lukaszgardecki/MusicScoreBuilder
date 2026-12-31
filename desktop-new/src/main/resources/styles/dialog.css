@@ -2,6 +2,8 @@
 .custom-alert {
     -fx-background-color: #f8f9fa;
     -fx-padding: 22px 32px;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
 }
 
 /* Kolor nagłówka (Pytanie) */
@@ -12,6 +14,62 @@
 /* Kolor opisu pod pytaniem */
 .custom-alert .alert-content-text {
     -fx-text-fill: #4b5563;
+}
+
+/* ComboBox wyboru w dialogu */
+.custom-alert .dialog-choice-box,
+.custom-alert .dialog-choice-box:focused,
+.custom-alert .dialog-choice-box:showing,
+.custom-alert .dialog-choice-box:hover {
+    -fx-background-color: #ffffff;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6px;
+    -fx-border-color: #cbd5e1;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-effect: none;
+}
+
+.custom-alert .dialog-choice-box > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+}
+
+.custom-alert .dialog-choice-box .list-cell {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-text-fill: #0f172a;
+}
+
+/* Rozwijana lista ComboBox (popup) */
+.combo-box-popup > .list-view,
+.combo-box-popup > .list-view:focused {
+    -fx-background-color: #ffffff;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6px;
+    -fx-border-color: #cbd5e1;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-effect: none;
+}
+
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-text-fill: #111827;
+}
+
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:hover,
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:filled:selected,
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:filled:selected:focused,
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:filled:selected:hover {
+    -fx-background-color: #e2e8f0;
+    -fx-background-insets: 0;
+    -fx-text-fill: #0f172a;
 }
 
 /* Pasek z przyciskami */
@@ -26,20 +84,34 @@
     -fx-background-radius: 6px;
     -fx-padding: 7px 22px;
     -fx-background-color: #e5e7eb;
+    -fx-background-insets: 0;
     -fx-text-fill: #1f2937;
     -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
 }
 
 .custom-alert .button-bar .button:hover {
     -fx-background-color: #d1d5db;
 }
 
-/* Przycisk wyróżniony "Zapisz" */
+.custom-alert .button-bar .button:focused {
+    -fx-background-insets: 0;
+    -fx-effect: none;
+}
+
+/* Przycisk wyróżniony "Zapisz" / "Dodaj" */
 .custom-alert .button-bar .button.primary-button {
     -fx-background-color: #93c5fd;
+    -fx-background-insets: 0;
     -fx-text-fill: #0f172a;
 }
 
 .custom-alert .button-bar .button.primary-button:hover {
     -fx-background-color: #60a5fa;
+}
+
+.custom-alert .button-bar .button.primary-button:focused {
+    -fx-background-insets: 0;
+    -fx-effect: none;
 }

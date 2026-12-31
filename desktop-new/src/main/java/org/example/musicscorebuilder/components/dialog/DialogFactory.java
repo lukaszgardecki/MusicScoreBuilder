@@ -2,6 +2,7 @@ package org.example.musicscorebuilder.components.dialog;
 
 import javafx.scene.control.ButtonBar;
 import javafx.stage.Window;
+import org.example.musicscorebuilder.ScoreModeType;
 import org.example.musicscorebuilder.components.contextmenu.ContextMenuIcons;
 
 import java.net.URL;
@@ -71,12 +72,58 @@ public final class DialogFactory {
                 .showAndWait();
     }
 
+    public static <T> Optional<T> showChoice(
+            Window owner,
+            String title,
+            String header,
+            String content,
+            List<T> items,
+            String confirmLabel
+    ) {
+        return configure(new CustomChoiceDialog<T>(), owner)
+                .setTitle(title)
+                .setHeader(header)
+                .setContent(content)
+                .setItems(items)
+                .setConfirmButton(confirmLabel, null)
+                .setCancelButton("Anuluj", null)
+                .showAndWait();
+    }
+
+    public static Optional<ScoreModeType> showAddScoreModeDialog(Window owner, List<ScoreModeType> availableTypes) {
+        return configure(new CustomChoiceDialog<ScoreModeType>(), owner)
+                .setTitle("Dodaj tryb")
+                .setHeader("Wybierz typ dla nowego trybu partytury:")
+                .setContent("Wybrany typ określi konfigurację oraz zasady wyświetlania dla nowej wersji partytury.")
+                .setItems(availableTypes)
+                .setIconSvg("M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z", "#16a34a")
+                .setConfirmButton("Dodaj", null)
+                .setCancelButton("Anuluj", null)
+                .showAndWait();
+    }
+
     public static boolean showDeleteConfirmation(Window owner, String itemName) {
         return configure(new CustomConfirmationDialog(), owner)
                 .setTitle("Potwierdzenie usunięcia")
                 .setHeader("Czy na pewno chcesz usunąć „" + itemName + "”?")
                 .setContent("Tej operacji nie można cofnąć.")
                 .setIconSvg(DialogIcons.DELETE_SVG, "#dc2626")
+                .setConfirmButton("Usuń", null)
+                .setCancelButton("Anuluj", null)
+                .showAndWait()
+                .filter(btn -> btn.getButtonData() == ButtonBar.ButtonData.OK_DONE)
+                .isPresent();
+    }
+
+    public static boolean showRemoveScoreModeConfirmation(Window owner, ScoreModeType mode) {
+        if (mode == null) {
+            return false;
+        }
+        return configure(new CustomConfirmationDialog(), owner)
+                .setTitle("Usuwanie trybu")
+                .setHeader("Czy na pewno chcesz usunąć tryb „" + mode.getLabel() + "”?")
+                .setContent("Operacja ta usunie konfigurację tego trybu z partytury.")
+                .setIconSvg(DialogIcons.ERROR_SVG, "#d97706")
                 .setConfirmButton("Usuń", null)
                 .setCancelButton("Anuluj", null)
                 .showAndWait()

@@ -55,7 +55,7 @@ public class SongInspectorView extends OverlayScrollPane {
     public void setScoreAvailable(boolean available) {
         songInfoView.setScoreAvailable(available);
         songTranspositionView.setScoreAvailable(available);
-//        viewModeView.setScoreAvailable(available);
+        viewModeView.setScoreAvailable(available);
 //        songLyricsView.setScoreAvailable(available);
     }
 }

@@ -37,7 +37,7 @@ public class SongInspectorController {
 
         songInfoController.refreshFromContext();
         songTranspositionController.refreshFromContext();
-//        songModeController.refreshFromContext();
+        songModeController.refreshFromContext();
 //        songLyricsController.refreshFromContext();
     }
 }
