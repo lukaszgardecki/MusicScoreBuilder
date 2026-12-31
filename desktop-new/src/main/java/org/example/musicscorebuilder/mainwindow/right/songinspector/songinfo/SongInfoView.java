@@ -18,6 +18,7 @@ public class SongInfoView extends TitledPane {
     private final TextField oldNumberField = new TextField();
     private final TextField composerField = new TextField();
 
+    private GridPane contentForm;
     private BiConsumer<SongInfoAction, String> onAction;
     private boolean updatingFromModel = false;
 
@@ -27,12 +28,21 @@ public class SongInfoView extends TitledPane {
         getStyleClass().add("song-info-pane");
 
         configureFields();
-        setContent(createForm());
+        contentForm = createForm();
+        setContent(contentForm);
         bindListeners();
+        setScoreAvailable(false);
     }
 
     public void setOnAction(BiConsumer<SongInfoAction, String> onAction) {
         this.onAction = onAction;
+    }
+
+    public void setScoreAvailable(boolean available) {
+        contentForm.setDisable(!available);
+        if (!available) {
+            setValues("", "", "", "", "");
+        }
     }
 
     public void setValues(String title, String subtitle, String newNumber, String oldNumber, String composer) {
