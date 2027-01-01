@@ -1,6 +1,10 @@
 package org.example.musicscorebuilder.mainwindow.right.songinspector.songinfo;
 
 import org.example.musicscorebuilder.EditorContext;
+import org.example.musicscorebuilder.music.Score;
+
+import java.util.Objects;
+import java.util.function.Consumer;
 
 public class SongInfoController {
     private final SongInfoView view;
@@ -14,47 +18,44 @@ public class SongInfoController {
     }
 
     public void refreshFromContext() {
-//        var score = context.getScore();
-//        if (score == null) {
-//            view.setValues("", "", "", "", "");
-//            return;
-//        }
-//        view.setValues(
-//                score.getTitle(),
-//                score.getSubtitle(),
-//                score.getNewNumber(),
-//                score.getOldNumber(),
-//                score.getComposer()
-//        );
+        Score score = context.getScore();
+        if (score == null) {
+            view.setValues("", "", "", "", "");
+            return;
+        }
+        view.setValues(
+                safe(score.getTitle()),
+                safe(score.getSubtitle()),
+                safe(score.getNumberNew()),
+                safe(score.getNumberOld()),
+                safe(score.getComposer())
+        );
     }
 
     private void handleAction(SongInfoAction action, String value) {
+        Score score = context.getScore();
+        if (score == null) return;
+
+        String normalized = safe(value);
+
         switch (action) {
-            case TITLE_CHANGED -> updateTitle(value);
-            case SUBTITLE_CHANGED -> updateSubtitle(value);
-            case NEW_NUMBER_CHANGED -> updateNewNumber(value);
-            case OLD_NUMBER_CHANGED -> updateOldNumber(value);
-            case COMPOSER_CHANGED -> updateComposer(value);
+            case TITLE_CHANGED -> applyIfChanged(score.getTitle(), normalized, score::setTitle);
+            case SUBTITLE_CHANGED -> applyIfChanged(score.getSubtitle(), normalized, score::setSubtitle);
+            case NEW_NUMBER_CHANGED -> applyIfChanged(score.getNumberNew(), normalized, score::setNumberNew);
+            case OLD_NUMBER_CHANGED -> applyIfChanged(score.getNumberOld(), normalized, score::setNumberOld);
+            case COMPOSER_CHANGED -> applyIfChanged(score.getComposer(), normalized, score::setComposer);
         }
     }
 
-    private void updateTitle(String value) {
-        System.out.println("Aktualizacja tytułu: " + value);
+    private void applyIfChanged(String currentValue, String newValue, Consumer<String> setter) {
+        if (Objects.equals(safe(currentValue), newValue)) {
+            return;
+        }
+        setter.accept(newValue);
+        context.setDirty(true);
     }
 
-    private void updateSubtitle(String value) {
-        System.out.println("Aktualizacja podtytułu: " + value);
-    }
-
-    private void updateNewNumber(String value) {
-        System.out.println("Aktualizacja nowego numeru: " + value);
-    }
-
-    private void updateOldNumber(String value) {
-        System.out.println("Aktualizacja starego numeru: " + value);
-    }
-
-    private void updateComposer(String value) {
-        System.out.println("Aktualizacja kompozytora: " + value);
+    private static String safe(String value) {
+        return value == null ? "" : value;
     }
 }
