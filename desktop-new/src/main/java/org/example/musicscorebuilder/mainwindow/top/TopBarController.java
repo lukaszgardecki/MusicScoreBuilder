@@ -13,4 +13,12 @@ public class TopBarController {
         this.menuBarController = menuBarController;
         this.toolbarController = toolbarController;
     }
+
+    public MenuBarController getMenuBarController() {
+        return menuBarController;
+    }
+
+    public ToolbarController getToolbarController() {
+        return toolbarController;
+    }
 }

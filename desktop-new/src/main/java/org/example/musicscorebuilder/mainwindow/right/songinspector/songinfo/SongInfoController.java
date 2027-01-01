@@ -15,6 +15,7 @@ public class SongInfoController {
         this.view = view;
         this.context = context;
         view.setOnAction(this::handleAction);
+        context.scoreProperty().addListener((obs, oldScore, newScore) -> refreshFromContext());
         refreshFromContext();
     }
 

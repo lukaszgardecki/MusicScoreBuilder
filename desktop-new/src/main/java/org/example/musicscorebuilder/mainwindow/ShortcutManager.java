@@ -6,7 +6,6 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyCodeCombination;
 import javafx.scene.input.KeyCombination;
 import javafx.scene.input.KeyEvent;
-import org.example.musicscorebuilder.EditorContext;
 
 public final class ShortcutManager {
     private static final KeyCombination UNDO =
@@ -14,10 +13,12 @@ public final class ShortcutManager {
     private static final KeyCombination REDO =
             new KeyCodeCombination(KeyCode.Z, KeyCombination.SHORTCUT_DOWN, KeyCombination.SHIFT_DOWN);
 
-    private final EditorContext context;
+    private final Runnable onUndo;
+    private final Runnable onRedo;
 
-    public ShortcutManager(EditorContext context) {
-        this.context = context;
+    public ShortcutManager(Runnable onUndo, Runnable onRedo) {
+        this.onUndo = onUndo;
+        this.onRedo = onRedo;
     }
 
     public void installGlobalShortcuts(Scene scene) {
@@ -29,11 +30,11 @@ public final class ShortcutManager {
             return;
         }
 
-        if (UNDO.match(event)) {
-            context.undo();
+        if (REDO.match(event)) {
+            onRedo.run();
             event.consume();
-        } else if (REDO.match(event)) {
-            context.redo();
+        } else if (UNDO.match(event)) {
+            onUndo.run();
             event.consume();
         }
     }

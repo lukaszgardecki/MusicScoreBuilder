@@ -8,16 +8,10 @@ import java.nio.file.Path;
 import java.nio.file.SimpleFileVisitor;
 import java.nio.file.StandardCopyOption;
 import java.nio.file.attribute.BasicFileAttributes;
-import java.time.ZoneId;
-import java.time.format.DateTimeFormatter;
 import java.util.Comparator;
 import java.util.stream.Stream;
 
 public final class FileSystemOperations {
-
-    private static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter
-            .ofPattern("yyyy-MM-dd HH:mm:ss")
-            .withZone(ZoneId.systemDefault());
 
     private FileSystemOperations() {}
 
@@ -38,9 +32,7 @@ public final class FileSystemOperations {
 
         Path destination = target.resolveSibling(trimmed);
         if (Files.exists(destination)) {
-            throw new FileAlreadyExistsException(
-                    "Element o nazwie „" + trimmed + "” już istnieje."
-            );
+            throw new FileAlreadyExistsException(trimmed);
         }
 
         return Files.move(target, destination);
@@ -97,7 +89,29 @@ public final class FileSystemOperations {
         return Files.isDirectory(source) && targetDir.startsWith(source);
     }
 
-    public static void copyRecursively(Path source, Path target) throws IOException {
+    public static void deleteRecursively(Path path) throws IOException {
+        if (Files.isDirectory(path)) {
+            try (Stream<Path> walk = Files.walk(path)) {
+                walk.sorted(Comparator.reverseOrder())
+                        .forEach(p -> {
+                            try {
+                                Files.delete(p);
+                            } catch (IOException e) {
+                                throw new RuntimeException(e);
+                            }
+                        });
+            } catch (RuntimeException e) {
+                if (e.getCause() instanceof IOException io) {
+                    throw io;
+                }
+                throw e;
+            }
+        } else {
+            Files.delete(path);
+        }
+    }
+
+    private static void copyRecursively(Path source, Path target) throws IOException {
         if (Files.isDirectory(source)) {
             Files.walkFileTree(source, new SimpleFileVisitor<>() {
                 @Override
@@ -127,29 +141,7 @@ public final class FileSystemOperations {
         }
     }
 
-    public static void deleteRecursively(Path path) throws IOException {
-        if (Files.isDirectory(path)) {
-            try (Stream<Path> walk = Files.walk(path)) {
-                walk.sorted(Comparator.reverseOrder())
-                        .forEach(p -> {
-                            try {
-                                Files.delete(p);
-                            } catch (IOException e) {
-                                throw new RuntimeException(e);
-                            }
-                        });
-            } catch (RuntimeException e) {
-                if (e.getCause() instanceof IOException io) {
-                    throw io;
-                }
-                throw e;
-            }
-        } else {
-            Files.delete(path);
-        }
-    }
-
-    public static Path resolveCopyPath(Path targetDir, Path source) {
+    private static Path resolveCopyPath(Path targetDir, Path source) {
         String fullName = source.getFileName().toString();
         boolean isDir = Files.isDirectory(source);
 
@@ -173,26 +165,10 @@ public final class FileSystemOperations {
         return candidate;
     }
 
-    public static Path resolveConflictOrCopyName(Path destination) {
+    private static Path resolveConflictOrCopyName(Path destination) {
         if (!Files.exists(destination)) {
             return destination;
         }
         return resolveCopyPath(destination.getParent(), destination);
-    }
-
-    public static String formatPropertiesInfo(Path path) throws IOException {
-        BasicFileAttributes attrs = Files.readAttributes(path, BasicFileAttributes.class);
-        boolean isDir = attrs.isDirectory();
-        String name = path.getFileName() != null ? path.getFileName().toString() : path.toString();
-
-        return String.format(
-                "Nazwa: %s%nTyp: %s%nŚcieżka: %s%nRozmiar: %s%nUtworzono: %s%nZmodyfikowano: %s",
-                name,
-                isDir ? "Folder" : "Plik",
-                path.toAbsolutePath(),
-                isDir ? "—" : attrs.size() + " bajtów",
-                DATE_FORMATTER.format(attrs.creationTime().toInstant()),
-                DATE_FORMATTER.format(attrs.lastModifiedTime().toInstant())
-        );
     }
 }

@@ -9,6 +9,7 @@ import org.example.musicscorebuilder.mainwindow.center.CenterAreaController;
 import org.example.musicscorebuilder.mainwindow.left.LeftSidebarController;
 import org.example.musicscorebuilder.mainwindow.right.RightSidebarController;
 import org.example.musicscorebuilder.mainwindow.top.TopBarController;
+import org.example.musicscorebuilder.mainwindow.top.menu.MenuAction;
 import org.example.musicscorebuilder.music.ScoreMode;
 
 public class MainController {
@@ -27,7 +28,17 @@ public class MainController {
     ) {
         this.context = context;
         this.center = center;
-        this.shortcutManager = new ShortcutManager(context);
+        this.shortcutManager = new ShortcutManager(
+                () -> top.getMenuBarController().triggerAction(MenuAction.UNDO),
+                () -> top.getMenuBarController().triggerAction(MenuAction.REDO)
+        );
+
+        top.getMenuBarController().setOnNewFile(
+                right.getFileExplorerController()::createNewFile
+        );
+        top.getMenuBarController().setOnFileSaved(
+                right.getFileExplorerController()::refreshCurrentDirectory
+        );
 
         center.setOnCursorMoved(
                 bottom::updateCursorPosition,

@@ -76,56 +76,6 @@ public class FileExplorerView extends VBox {
         );
     }
 
-    private void configurePathLabel() {
-        pathLabel.setTextOverrun(OverrunStyle.LEADING_ELLIPSIS);
-        pathLabel.setMaxWidth(Double.MAX_VALUE);
-        pathLabel.getStyleClass().add("explorer-path-label");
-    }
-
-    private HBox createHeaderBar() {
-        Label filesHeaderLabel = new Label("Pliki śpiewnika");
-        filesHeaderLabel.getStyleClass().add("section-subtitle-label");
-
-        Region spacer = new Region();
-        HBox.setHgrow(spacer, Priority.ALWAYS);
-
-        HBox headerBar = new HBox(4, filesHeaderLabel, spacer, newFolderButton, newFileButton, deleteButton);
-        headerBar.setAlignment(Pos.CENTER_LEFT);
-        headerBar.setPadding(new Insets(4, 0, 0, 0));
-        return headerBar;
-    }
-
-    private void configureFileTree() {
-        fileTree.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
-        fileTree.setShowRoot(true);
-        fileTree.setCellFactory(tv -> {
-            FileTreeCell cell = new FileTreeCell(contextMenu, this::isPathCut);
-            FileTreeDragAndDrop.install(cell, fileTree, this::getSelectedPaths, () -> onMovePaths);
-            return cell;
-        });
-        fileTree.setOnContextMenuRequested(e -> contextMenu.hide());
-    }
-
-    private void configureShortcuts() {
-        fileTree.addEventHandler(KeyEvent.KEY_PRESSED, event -> {
-            for (Map.Entry<KeyCodeCombination, Runnable> entry : shortcuts.entrySet()) {
-                if (entry.getKey().match(event)) {
-                    entry.getValue().run();
-                    event.consume();
-                    return;
-                }
-            }
-        });
-    }
-
-    private void registerShortcut(KeyCode code, Runnable action, KeyCombination.Modifier... modifiers) {
-        shortcuts.put(new KeyCodeCombination(code, modifiers), action);
-    }
-
-    private boolean isPathCut(Path item) {
-        return item != null && !cutPaths.isEmpty() && cutPaths.stream().anyMatch(item::startsWith);
-    }
-
     public void setCanPasteSupplier(BooleanSupplier supplier) {
         contextMenu.setCanPasteSupplier(supplier);
     }
@@ -243,5 +193,59 @@ public class FileExplorerView extends VBox {
                 }
             }
         });
+    }
+
+    public boolean isShowCompressedSelected() {
+        return showCompressedCheckBox.isSelected();
+    }
+
+    private void configurePathLabel() {
+        pathLabel.setTextOverrun(OverrunStyle.LEADING_ELLIPSIS);
+        pathLabel.setMaxWidth(Double.MAX_VALUE);
+        pathLabel.getStyleClass().add("explorer-path-label");
+    }
+
+    private HBox createHeaderBar() {
+        Label filesHeaderLabel = new Label("Pliki śpiewnika");
+        filesHeaderLabel.getStyleClass().add("section-subtitle-label");
+
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+
+        HBox headerBar = new HBox(4, filesHeaderLabel, spacer, newFolderButton, newFileButton, deleteButton);
+        headerBar.setAlignment(Pos.CENTER_LEFT);
+        headerBar.setPadding(new Insets(4, 0, 0, 0));
+        return headerBar;
+    }
+
+    private void configureFileTree() {
+        fileTree.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
+        fileTree.setShowRoot(true);
+        fileTree.setCellFactory(tv -> {
+            FileTreeCell cell = new FileTreeCell(contextMenu, this::isPathCut);
+            FileTreeDragAndDrop.install(cell, fileTree, this::getSelectedPaths, () -> onMovePaths);
+            return cell;
+        });
+        fileTree.setOnContextMenuRequested(e -> contextMenu.hide());
+    }
+
+    private void configureShortcuts() {
+        fileTree.addEventHandler(KeyEvent.KEY_PRESSED, event -> {
+            for (Map.Entry<KeyCodeCombination, Runnable> entry : shortcuts.entrySet()) {
+                if (entry.getKey().match(event)) {
+                    entry.getValue().run();
+                    event.consume();
+                    return;
+                }
+            }
+        });
+    }
+
+    private void registerShortcut(KeyCode code, Runnable action, KeyCombination.Modifier... modifiers) {
+        shortcuts.put(new KeyCodeCombination(code, modifiers), action);
+    }
+
+    private boolean isPathCut(Path item) {
+        return item != null && !cutPaths.isEmpty() && cutPaths.stream().anyMatch(item::startsWith);
     }
 }

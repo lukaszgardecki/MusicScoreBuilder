@@ -6,8 +6,15 @@ import org.example.musicscorebuilder.components.dialog.DialogFactory;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.attribute.BasicFileAttributes;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 
 public final class SystemPropertiesLauncher {
+
+    private static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter
+            .ofPattern("yyyy-MM-dd HH:mm:ss")
+            .withZone(ZoneId.systemDefault());
 
     private SystemPropertiesLauncher() {}
 
@@ -66,10 +73,26 @@ public final class SystemPropertiesLauncher {
     private static void showFallbackDialog(Path path, Window owner) {
         try {
             String name = path.getFileName() != null ? path.getFileName().toString() : path.toString();
-            String info = FileSystemOperations.formatPropertiesInfo(path);
+            String info = formatPropertiesInfo(path);
             DialogFactory.showProperties(owner, name, info);
         } catch (IOException e) {
             DialogFactory.showError(owner, "Błąd", "Nie udało się odczytać właściwości: " + e.getMessage());
         }
+    }
+
+    private static String formatPropertiesInfo(Path path) throws IOException {
+        BasicFileAttributes attrs = Files.readAttributes(path, BasicFileAttributes.class);
+        boolean isDir = attrs.isDirectory();
+        String name = path.getFileName() != null ? path.getFileName().toString() : path.toString();
+
+        return String.format(
+                "Nazwa: %s%nTyp: %s%nŚcieżka: %s%nRozmiar: %s%nUtworzono: %s%nZmodyfikowano: %s",
+                name,
+                isDir ? "Folder" : "Plik",
+                path.toAbsolutePath(),
+                isDir ? "—" : attrs.size() + " bajtów",
+                DATE_FORMATTER.format(attrs.creationTime().toInstant()),
+                DATE_FORMATTER.format(attrs.lastModifiedTime().toInstant())
+        );
     }
 }

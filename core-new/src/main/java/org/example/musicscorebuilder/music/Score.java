@@ -1,5 +1,8 @@
 package org.example.musicscorebuilder.music;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -8,9 +11,12 @@ import java.util.Objects;
 public class Score {
     private final String id;
     private String numberNew, numberOld, title, subtitle, composer;
+
+    @JsonProperty("modes")
     private final List<ScoreMode> modes = new ArrayList<>();
 
-    public Score(String id) {
+    @JsonCreator
+    public Score(@JsonProperty("id") String id) {
         this.id = Objects.requireNonNull(id, "id");
     }
 

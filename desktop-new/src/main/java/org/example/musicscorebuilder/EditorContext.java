@@ -8,22 +8,27 @@ import org.example.musicscorebuilder.layout.ScoreModeLayout;
 import org.example.musicscorebuilder.music.Score;
 import org.example.musicscorebuilder.music.ScoreMode;
 
+import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 public class EditorContext {
     private final ObjectProperty<Score> score = new SimpleObjectProperty<>();
+    private final ObjectProperty<Path> currentFile = new SimpleObjectProperty<>();
+
     private ScoreMode activeMode;
     private ScoreModeLayout currentLayout;
 
     private final Set<String> selectedIds = new HashSet<>();
     private final HistoryManager history = new HistoryManager();
+    private final List<Runnable> historyListeners = new ArrayList<>();
     private boolean isDirty;
 
-    public ObjectProperty<Score> scoreProperty() {
-        return score;
-    }
+    public ObjectProperty<Score> scoreProperty() { return score; }
+    public ObjectProperty<Path> currentFileProperty() { return currentFile; }
 
     public Score getScore() { return score.get(); }
     public void setScore(Score score) {
@@ -31,7 +36,11 @@ public class EditorContext {
         this.history.clear();
         this.isDirty = true;
         this.score.set(score);
+        notifyHistoryChanged();
     }
+
+    public Path getCurrentFile() { return currentFile.get(); }
+    public void setCurrentFile(Path path) { currentFile.set(path); }
 
     public ScoreMode getActiveMode() { return activeMode; }
     public void setActiveMode(ScoreMode activeMode) { this.activeMode = activeMode; }
@@ -61,9 +70,22 @@ public class EditorContext {
         return history;
     }
 
+    public void addHistoryListener(Runnable listener) {
+        if (listener != null) {
+            historyListeners.add(listener);
+        }
+    }
+
+    private void notifyHistoryChanged() {
+        for (Runnable listener : historyListeners) {
+            listener.run();
+        }
+    }
+
     public void executeCommand(UndoableCommand command) {
         history.execute(command);
         isDirty = true;
+        notifyHistoryChanged();
     }
 
     public boolean isDirty() { return isDirty; }
@@ -76,6 +98,7 @@ public class EditorContext {
         if (history.canUndo()) {
             history.undo();
             isDirty = true;
+            notifyHistoryChanged();
         }
     }
 
@@ -83,6 +106,7 @@ public class EditorContext {
         if (history.canRedo()) {
             history.redo();
             isDirty = true;
+            notifyHistoryChanged();
         }
     }
 }

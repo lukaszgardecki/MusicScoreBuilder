@@ -3,10 +3,10 @@ package org.example.musicscorebuilder.mainwindow.right.fileexplorer;
 import javafx.scene.control.TreeItem;
 import javafx.stage.DirectoryChooser;
 import javafx.stage.Window;
-import org.example.musicscorebuilder.AppFactory;
 import org.example.musicscorebuilder.EditorContext;
 import org.example.musicscorebuilder.PreferencesService;
 import org.example.musicscorebuilder.components.dialog.DialogFactory;
+import org.example.musicscorebuilder.data.ScoreStorage;
 import org.example.musicscorebuilder.mainwindow.right.fileexplorer.service.FileExplorerClipboard;
 import org.example.musicscorebuilder.mainwindow.right.fileexplorer.service.FileSystemOperations;
 import org.example.musicscorebuilder.mainwindow.right.fileexplorer.service.SystemPropertiesLauncher;
@@ -18,10 +18,13 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Set;
+import java.util.UUID;
+import java.util.function.Predicate;
 
 public class FileExplorerController {
     private final FileExplorerView view;
     private final EditorContext context;
+    private final ScoreStorage scoreStorage = new ScoreStorage();
     private final FileExplorerClipboard clipboard = new FileExplorerClipboard();
     private Path currentDirectory;
 
@@ -51,11 +54,21 @@ public class FileExplorerController {
         view.setOnFileDoubleClick(this::openFile);
     }
 
+    private Predicate<Path> createFileFilter() {
+        boolean showCompressed = view.isShowCompressedSelected();
+        return path -> ScoreStorage.isScoreFile(path)
+                && ScoreStorage.isGzipCompressed(path) == showCompressed;
+    }
+
     private void openFile(Path path) {
-        // Na razie na sztywno z fabryki; później scoreStorage.load(path)
-        Score score = AppFactory.createScore();
-        context.setScore(score);
-        context.setDirty(false);
+        try {
+            Score score = scoreStorage.load(path);
+            context.setScore(score);
+            context.setCurrentFile(path);
+            context.setDirty(false);
+        } catch (IOException e) {
+            DialogFactory.showError(getOwnerWindow(), "Nie udało się otworzyć pliku", e.getMessage());
+        }
     }
 
     private void openFolderDialog() {
@@ -77,16 +90,16 @@ public class FileExplorerController {
         PreferencesService.saveSongbookDirectory(this.currentDirectory);
         view.setCurrentDirectory(this.currentDirectory);
 
-        TreeItem<Path> rootItem = new LazyFileTreeItem(this.currentDirectory);
+        TreeItem<Path> rootItem = new LazyFileTreeItem(this.currentDirectory, createFileFilter());
         rootItem.setExpanded(true);
         view.setRootItem(rootItem);
     }
 
-    private void refreshCurrentDirectory() {
+    public void refreshCurrentDirectory() {
         refreshCurrentDirectory(view.getSelectedPath().orElse(null));
     }
 
-    private void refreshCurrentDirectory(Path pathToSelect) {
+    public void refreshCurrentDirectory(Path pathToSelect) {
         if (!FileSystemOperations.isDirectory(currentDirectory)) {
             return;
         }
@@ -96,7 +109,7 @@ public class FileExplorerController {
             expandedPaths.add(pathToSelect.getParent());
         }
 
-        TreeItem<Path> rootItem = new LazyFileTreeItem(this.currentDirectory);
+        TreeItem<Path> rootItem = new LazyFileTreeItem(this.currentDirectory, createFileFilter());
         rootItem.setExpanded(true);
         view.setRootItem(rootItem);
 
@@ -125,7 +138,7 @@ public class FileExplorerController {
         });
     }
 
-    private void createNewFile() {
+    public void createNewFile() {
         Path parentDir = resolveTargetDirectory();
         if (parentDir == null) return;
 
@@ -137,8 +150,32 @@ public class FileExplorerController {
                 "np. Nowa Piosenka",
                 "Utwórz"
         ).ifPresent(name -> {
+            String trimmed = name.trim();
+            if (trimmed.isEmpty()) return;
+
+            String fileName = trimmed.toLowerCase().endsWith(ScoreStorage.JSON_EXTENSION)
+                    ? trimmed
+                    : trimmed + ScoreStorage.JSON_EXTENSION;
+
+            Path newFile = parentDir.resolve(fileName);
+            if (FileSystemOperations.exists(newFile)) {
+                DialogFactory.showError(
+                        getOwnerWindow(),
+                        "Nie udało się utworzyć pliku",
+                        "Plik o nazwie „" + fileName + "” już istnieje."
+                );
+                return;
+            }
+
             try {
-                Path newFile = FileSystemOperations.createFile(parentDir, name);
+                Score newScore = new Score(UUID.randomUUID().toString());
+                String title = fileName.substring(0, fileName.length() - ScoreStorage.JSON_EXTENSION.length());
+                newScore.setTitle(title);
+
+                scoreStorage.save(newScore, newFile, false);
+                context.setScore(newScore);
+                context.setCurrentFile(newFile);
+                context.setDirty(false);
                 refreshCurrentDirectory(newFile);
             } catch (IOException e) {
                 DialogFactory.showError(getOwnerWindow(), "Nie udało się utworzyć pliku", e.getMessage());
@@ -195,12 +232,25 @@ public class FileExplorerController {
 
         if (DialogFactory.showDeleteConfirmation(getOwnerWindow(), label)) {
             Path parentToSelect = targets.get(0).getParent();
+            Path currentFile = context.getCurrentFile();
+            boolean deletedCurrentFile = false;
+
             try {
                 for (Path target : targets) {
                     if (FileSystemOperations.exists(target)) {
+                        if (currentFile != null && currentFile.startsWith(target)) {
+                            deletedCurrentFile = true;
+                        }
                         FileSystemOperations.deleteRecursively(target);
                     }
                 }
+
+                if (deletedCurrentFile) {
+                    context.setScore(null);
+                    context.setCurrentFile(null);
+                    context.setDirty(false);
+                }
+
                 refreshCurrentDirectory(parentToSelect);
             } catch (IOException e) {
                 DialogFactory.showError(getOwnerWindow(), "Nie udało się usunąć elementu", e.getMessage());

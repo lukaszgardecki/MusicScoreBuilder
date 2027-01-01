@@ -8,16 +8,23 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Comparator;
+import java.util.function.Predicate;
 import java.util.stream.Stream;
 
 public class LazyFileTreeItem extends TreeItem<Path> {
 
+    private final Predicate<Path> fileFilter;
     private boolean isFirstTimeChildren = true;
     private boolean isFirstTimeLeaf = true;
     private boolean isLeaf;
 
     public LazyFileTreeItem(Path path) {
+        this(path, p -> true);
+    }
+
+    public LazyFileTreeItem(Path path, Predicate<Path> fileFilter) {
         super(path);
+        this.fileFilter = fileFilter != null ? fileFilter : p -> true;
     }
 
     @Override
@@ -48,10 +55,11 @@ public class LazyFileTreeItem extends TreeItem<Path> {
         ObservableList<TreeItem<Path>> children = FXCollections.observableArrayList();
         try (Stream<Path> stream = Files.list(path)) {
             stream
+                    .filter(p -> Files.isDirectory(p) || fileFilter.test(p))
                     .sorted(Comparator
                             .comparing((Path p) -> !Files.isDirectory(p))
                             .thenComparing(p -> p.getFileName().toString().toLowerCase()))
-                    .forEach(child -> children.add(new LazyFileTreeItem(child)));
+                    .forEach(child -> children.add(new LazyFileTreeItem(child, fileFilter)));
         } catch (IOException e) {
             // brak dostępu do katalogu systemowego — zwracamy pustą listę
         }

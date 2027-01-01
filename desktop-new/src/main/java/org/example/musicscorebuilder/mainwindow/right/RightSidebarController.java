@@ -19,4 +19,8 @@ public class RightSidebarController {
         this.songInspectorController = songInspectorController;
         this.fileExplorerController = fileExplorerController;
     }
+
+    public FileExplorerController getFileExplorerController() {
+        return fileExplorerController;
+    }
 }
