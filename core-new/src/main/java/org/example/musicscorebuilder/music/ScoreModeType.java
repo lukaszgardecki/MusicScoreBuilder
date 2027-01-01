@@ -1,4 +1,4 @@
-package org.example.musicscorebuilder;
+package org.example.musicscorebuilder.music;
 
 public enum ScoreModeType {
     MELODY("Melodia"),
@@ -11,12 +11,8 @@ public enum ScoreModeType {
         this.label = label;
     }
 
-    public String getLabel() {
-        return label;
-    }
+    public String getLabel() { return label; }
 
     @Override
-    public String toString() {
-        return label;
-    }
+    public String toString() { return label; }
 }

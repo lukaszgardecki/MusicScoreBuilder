@@ -1,7 +1,7 @@
 package org.example.musicscorebuilder.mainwindow.right.songinspector.songmode;
 
 import org.example.musicscorebuilder.EditorContext;
-import org.example.musicscorebuilder.ScoreModeType;
+import org.example.musicscorebuilder.music.ScoreModeType;
 
 import java.util.ArrayList;
 import java.util.Arrays;

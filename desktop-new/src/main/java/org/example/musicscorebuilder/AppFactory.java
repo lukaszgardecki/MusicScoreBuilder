@@ -45,13 +45,19 @@ import org.example.musicscorebuilder.mainwindow.top.menu.MenuBarController;
 import org.example.musicscorebuilder.mainwindow.top.menu.MenuBarView;
 import org.example.musicscorebuilder.mainwindow.top.toolbar.ToolbarController;
 import org.example.musicscorebuilder.mainwindow.top.toolbar.ToolbarView;
+import org.example.musicscorebuilder.music.MusicScoreMode;
+import org.example.musicscorebuilder.music.Page;
+import org.example.musicscorebuilder.music.Score;
+import org.example.musicscorebuilder.music.ScoreModeType;
+
+import java.util.UUID;
 
 public class AppFactory {
 
     private AppFactory() {}
 
     public static AppComponents createAppComponents() {
-        EditorContext context = new EditorContext();
+        EditorContext context = createInitialContext();
 
         var top = createTopBar(context);
         var left = createLeftSidebar(context);
@@ -60,7 +66,7 @@ public class AppFactory {
         var bottom = createBottomBar(context);
 
         return new AppComponents(
-                new MainController(top.controller(), left.controller(), center.controller(), right.controller(), bottom.controller()),
+                new MainController(context, top.controller(), left.controller(), center.controller(), right.controller(), bottom.controller()),
                 new MainWindow(top.view(), left.view(), center.view(), right.view(), bottom.view())
         );
     }
@@ -145,4 +151,33 @@ public class AppFactory {
     }
 
     private record Part<V, C>(V view, C controller) {}
+
+
+
+    private static EditorContext createInitialContext() {
+        EditorContext context = new EditorContext();
+        Score score = createScore();
+        context.setScore(score);
+        context.setActiveMode(score.getModes().get(0));
+        context.setDirty(false);
+        return context;
+    }
+
+
+
+
+    public static Score createScore() {
+        Score score = new Score(UUID.randomUUID().toString());
+        score.setTitle("Piosenka jakaś");
+        score.setSubtitle("super piosenka");
+        score.setComposer("Jan Sebastian Bach");
+        score.setNumberNew("123");
+        score.setNumberOld("456");
+
+        Page defaultPage = Page.defaultA4();
+        MusicScoreMode musicMode = new MusicScoreMode(score, ScoreModeType.MELODY, defaultPage, 0, 0);
+        score.addMode(musicMode);
+
+        return score;
+    }
 }

@@ -14,7 +14,7 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.stage.Window;
-import org.example.musicscorebuilder.ScoreModeType;
+import org.example.musicscorebuilder.music.ScoreModeType;
 import org.example.musicscorebuilder.components.dialog.DialogFactory;
 import org.example.musicscorebuilder.components.dialog.DialogIcons;
 

@@ -2,7 +2,7 @@ package org.example.musicscorebuilder.components.dialog;
 
 import javafx.scene.control.ButtonBar;
 import javafx.stage.Window;
-import org.example.musicscorebuilder.ScoreModeType;
+import org.example.musicscorebuilder.music.ScoreModeType;
 import org.example.musicscorebuilder.components.contextmenu.ContextMenuIcons;
 
 import java.net.URL;
