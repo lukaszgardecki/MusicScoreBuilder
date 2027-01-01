@@ -1,6 +1,7 @@
 package org.example.musicscorebuilder;
 
 import org.example.musicscorebuilder.history.HistoryManager;
+import org.example.musicscorebuilder.history.UndoableCommand;
 import org.example.musicscorebuilder.layout.ScoreModeLayout;
 import org.example.musicscorebuilder.music.Score;
 import org.example.musicscorebuilder.music.ScoreMode;
@@ -25,6 +26,7 @@ public class EditorContext {
     public void setScore(Score score) {
         this.score = score;
         this.selectedIds.clear();
+        this.history.clear();
         this.isDirty = true;
     }
 
@@ -64,6 +66,11 @@ public class EditorContext {
 
     public HistoryManager getHistory() {
         return history;
+    }
+
+    public void executeCommand(UndoableCommand command) {
+        history.execute(command);
+        isDirty = true;
     }
 
     public boolean isDirty() {

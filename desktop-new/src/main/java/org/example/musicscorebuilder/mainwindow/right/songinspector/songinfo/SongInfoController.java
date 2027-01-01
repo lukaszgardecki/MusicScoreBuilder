@@ -1,6 +1,7 @@
 package org.example.musicscorebuilder.mainwindow.right.songinspector.songinfo;
 
 import org.example.musicscorebuilder.EditorContext;
+import org.example.musicscorebuilder.history.UndoableCommand;
 import org.example.musicscorebuilder.music.Score;
 
 import java.util.Objects;
@@ -48,11 +49,24 @@ public class SongInfoController {
     }
 
     private void applyIfChanged(String currentValue, String newValue, Consumer<String> setter) {
-        if (Objects.equals(safe(currentValue), newValue)) {
+        String oldValue = safe(currentValue);
+        if (Objects.equals(oldValue, newValue)) {
             return;
         }
-        setter.accept(newValue);
-        context.setDirty(true);
+
+        context.executeCommand(new UndoableCommand() {
+            @Override
+            public void execute() {
+                setter.accept(newValue);
+                refreshFromContext();
+            }
+
+            @Override
+            public void undo() {
+                setter.accept(oldValue);
+                refreshFromContext();
+            }
+        });
     }
 
     private static String safe(String value) {

@@ -1,5 +1,6 @@
 package org.example.musicscorebuilder.mainwindow;
 
+import javafx.scene.Scene;
 import org.example.musicscorebuilder.EditorContext;
 import org.example.musicscorebuilder.engine.LayoutEngine;
 import org.example.musicscorebuilder.layout.ScoreModeLayout;
@@ -14,6 +15,7 @@ public class MainController {
     private final EditorContext context;
     private final CenterAreaController center;
     private final LayoutEngine layoutEngine = new LayoutEngine();
+    private final ShortcutManager shortcutManager;
 
     public MainController(
             EditorContext context,
@@ -25,6 +27,7 @@ public class MainController {
     ) {
         this.context = context;
         this.center = center;
+        this.shortcutManager = new ShortcutManager(context);
 
         center.setOnCursorMoved(
                 bottom::updateCursorPosition,
@@ -34,6 +37,10 @@ public class MainController {
         if (context.getActiveMode() != null) {
             showScoreMode(context.getActiveMode());
         }
+    }
+
+    public void installShortcuts(Scene scene) {
+        shortcutManager.installGlobalShortcuts(scene);
     }
 
     public void showScoreMode(ScoreMode mode) {

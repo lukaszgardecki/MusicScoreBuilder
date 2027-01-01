@@ -4,8 +4,14 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 
 public class HistoryManager {
-    private final Deque<Runnable> undoStack = new ArrayDeque<>();
-    private final Deque<Runnable> redoStack = new ArrayDeque<>();
+    private final Deque<UndoableCommand> undoStack = new ArrayDeque<>();
+    private final Deque<UndoableCommand> redoStack = new ArrayDeque<>();
+
+    public void execute(UndoableCommand command) {
+        command.execute();
+        undoStack.push(command);
+        redoStack.clear();
+    }
 
     public boolean canUndo() {
         return !undoStack.isEmpty();
@@ -16,18 +22,21 @@ public class HistoryManager {
     }
 
     public void undo() {
-        if (canUndo()) {
-            Runnable action = undoStack.pop();
-            action.run();
-            redoStack.push(action);
-        }
+        if (!canUndo()) return;
+        UndoableCommand command = undoStack.pop();
+        command.undo();
+        redoStack.push(command);
     }
 
     public void redo() {
-        if (canRedo()) {
-            Runnable action = redoStack.pop();
-            action.run();
-            undoStack.push(action);
-        }
+        if (!canRedo()) return;
+        UndoableCommand command = redoStack.pop();
+        command.execute();
+        undoStack.push(command);
+    }
+
+    public void clear() {
+        undoStack.clear();
+        redoStack.clear();
     }
 }
