@@ -3,6 +3,7 @@ package org.example.musicscorebuilder.mainwindow.right.fileexplorer;
 import javafx.scene.control.TreeItem;
 import javafx.stage.DirectoryChooser;
 import javafx.stage.Window;
+import org.example.musicscorebuilder.AppFactory;
 import org.example.musicscorebuilder.EditorContext;
 import org.example.musicscorebuilder.PreferencesService;
 import org.example.musicscorebuilder.components.dialog.DialogFactory;
@@ -10,10 +11,10 @@ import org.example.musicscorebuilder.mainwindow.right.fileexplorer.service.FileE
 import org.example.musicscorebuilder.mainwindow.right.fileexplorer.service.FileSystemOperations;
 import org.example.musicscorebuilder.mainwindow.right.fileexplorer.service.SystemPropertiesLauncher;
 import org.example.musicscorebuilder.mainwindow.right.fileexplorer.tree.LazyFileTreeItem;
+import org.example.musicscorebuilder.music.Score;
 
 import java.io.File;
 import java.io.IOException;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Set;
@@ -47,16 +48,21 @@ public class FileExplorerController {
         view.setCanPasteSupplier(() -> !clipboard.isEmpty());
         view.setOnShowCompressedChanged(show -> refreshCurrentDirectory());
         view.setOnMovePaths(this::movePaths);
-        view.setOnFileDoubleClick(path -> {
-            System.out.println("Otwieram plik: " + path);
-        });
+        view.setOnFileDoubleClick(this::openFile);
+    }
+
+    private void openFile(Path path) {
+        // Na razie na sztywno z fabryki; później scoreStorage.load(path)
+        Score score = AppFactory.createScore();
+        context.setScore(score);
+        context.setDirty(false);
     }
 
     private void openFolderDialog() {
         DirectoryChooser chooser = new DirectoryChooser();
         chooser.setTitle("Wybierz folder śpiewnika");
 
-        if (currentDirectory != null && Files.isDirectory(currentDirectory)) {
+        if (FileSystemOperations.isDirectory(currentDirectory)) {
             chooser.setInitialDirectory(currentDirectory.toFile());
         }
 
@@ -81,7 +87,7 @@ public class FileExplorerController {
     }
 
     private void refreshCurrentDirectory(Path pathToSelect) {
-        if (currentDirectory == null || !Files.isDirectory(currentDirectory)) {
+        if (!FileSystemOperations.isDirectory(currentDirectory)) {
             return;
         }
 
@@ -110,9 +116,8 @@ public class FileExplorerController {
                 "np. Kolędy",
                 "Utwórz"
         ).ifPresent(name -> {
-            Path newFolder = parentDir.resolve(name);
             try {
-                Files.createDirectory(newFolder);
+                Path newFolder = FileSystemOperations.createDirectory(parentDir, name);
                 refreshCurrentDirectory(newFolder);
             } catch (IOException e) {
                 DialogFactory.showError(getOwnerWindow(), "Nie udało się utworzyć folderu", e.getMessage());
@@ -132,9 +137,8 @@ public class FileExplorerController {
                 "np. Nowa Piosenka",
                 "Utwórz"
         ).ifPresent(name -> {
-            Path newFile = parentDir.resolve(name);
             try {
-                Files.createFile(newFile);
+                Path newFile = FileSystemOperations.createFile(parentDir, name);
                 refreshCurrentDirectory(newFile);
             } catch (IOException e) {
                 DialogFactory.showError(getOwnerWindow(), "Nie udało się utworzyć pliku", e.getMessage());
@@ -144,9 +148,7 @@ public class FileExplorerController {
 
     private void renameSelected() {
         List<Path> selected = getActionableSelectedPaths();
-        if (selected.size() != 1) {
-            return;
-        }
+        if (selected.size() != 1) return;
 
         Path target = selected.get(0);
         String currentName = target.getFileName().toString();
@@ -160,24 +162,11 @@ public class FileExplorerController {
                 currentName,
                 "Zmień"
         ).ifPresent(newName -> {
-            String trimmed = newName.trim();
-            if (trimmed.isEmpty() || trimmed.equals(currentName)) {
-                return;
-            }
-
-            Path destination = target.resolveSibling(trimmed);
-            if (Files.exists(destination)) {
-                DialogFactory.showError(
-                        getOwnerWindow(),
-                        "Nie udało się zmienić nazwy",
-                        "Element o nazwie „" + trimmed + "” już istnieje."
-                );
-                return;
-            }
-
             try {
-                Files.move(target, destination);
-                refreshCurrentDirectory(destination);
+                Path destination = FileSystemOperations.rename(target, newName);
+                if (destination != null) {
+                    refreshCurrentDirectory(destination);
+                }
             } catch (IOException e) {
                 DialogFactory.showError(getOwnerWindow(), "Nie udało się zmienić nazwy", e.getMessage());
             }
@@ -208,7 +197,7 @@ public class FileExplorerController {
             Path parentToSelect = targets.get(0).getParent();
             try {
                 for (Path target : targets) {
-                    if (Files.exists(target)) {
+                    if (FileSystemOperations.exists(target)) {
                         FileSystemOperations.deleteRecursively(target);
                     }
                 }
@@ -250,7 +239,7 @@ public class FileExplorerController {
         Path lastCreated = null;
         try {
             for (Path source : clipboard.getPaths()) {
-                if (!Files.exists(source)) continue;
+                if (!FileSystemOperations.exists(source)) continue;
 
                 if (FileSystemOperations.isMovingIntoSelf(source, targetDir)) {
                     DialogFactory.showError(
@@ -298,7 +287,7 @@ public class FileExplorerController {
         Path lastMoved = null;
         try {
             for (Path source : sources) {
-                if (!Files.exists(source) || source.equals(currentDirectory)) continue;
+                if (!FileSystemOperations.exists(source) || source.equals(currentDirectory)) continue;
 
                 if (FileSystemOperations.isMovingIntoSelf(source, targetDir)) {
                     DialogFactory.showError(
@@ -327,12 +316,10 @@ public class FileExplorerController {
     }
 
     private Path resolveTargetDirectory() {
-        if (currentDirectory == null) {
-            return null;
-        }
-        return view.getSelectedPath()
-                .map(path -> Files.isDirectory(path) ? path : path.getParent())
-                .orElse(currentDirectory);
+        return FileSystemOperations.resolveTargetDirectory(
+                view.getSelectedPath().orElse(null),
+                currentDirectory
+        );
     }
 
     private Window getOwnerWindow() {

@@ -1,5 +1,7 @@
 package org.example.musicscorebuilder;
 
+import javafx.beans.property.ObjectProperty;
+import javafx.beans.property.SimpleObjectProperty;
 import org.example.musicscorebuilder.history.HistoryManager;
 import org.example.musicscorebuilder.history.UndoableCommand;
 import org.example.musicscorebuilder.layout.ScoreModeLayout;
@@ -11,7 +13,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 public class EditorContext {
-    private Score score;
+    private final ObjectProperty<Score> score = new SimpleObjectProperty<>();
     private ScoreMode activeMode;
     private ScoreModeLayout currentLayout;
 
@@ -19,32 +21,23 @@ public class EditorContext {
     private final HistoryManager history = new HistoryManager();
     private boolean isDirty;
 
-    public Score getScore() {
+    public ObjectProperty<Score> scoreProperty() {
         return score;
     }
 
+    public Score getScore() { return score.get(); }
     public void setScore(Score score) {
-        this.score = score;
         this.selectedIds.clear();
         this.history.clear();
         this.isDirty = true;
+        this.score.set(score);
     }
 
-    public ScoreMode getActiveMode() {
-        return activeMode;
-    }
+    public ScoreMode getActiveMode() { return activeMode; }
+    public void setActiveMode(ScoreMode activeMode) { this.activeMode = activeMode; }
 
-    public void setActiveMode(ScoreMode activeMode) {
-        this.activeMode = activeMode;
-    }
-
-    public ScoreModeLayout getCurrentLayout() {
-        return currentLayout;
-    }
-
-    public void setCurrentLayout(ScoreModeLayout currentLayout) {
-        this.currentLayout = currentLayout;
-    }
+    public ScoreModeLayout getCurrentLayout() { return currentLayout; }
+    public void setCurrentLayout(ScoreModeLayout currentLayout) { this.currentLayout = currentLayout; }
 
     public Set<String> getSelectedIds() {
         return Collections.unmodifiableSet(selectedIds);
@@ -73,21 +66,11 @@ public class EditorContext {
         isDirty = true;
     }
 
-    public boolean isDirty() {
-        return isDirty;
-    }
+    public boolean isDirty() { return isDirty; }
+    public void setDirty(boolean dirty) { this.isDirty = dirty; }
 
-    public void setDirty(boolean dirty) {
-        this.isDirty = dirty;
-    }
-
-    public boolean canUndo() {
-        return history.canUndo();
-    }
-
-    public boolean canRedo() {
-        return history.canRedo();
-    }
+    public boolean canUndo() { return history.canUndo(); }
+    public boolean canRedo() { return history.canRedo(); }
 
     public void undo() {
         if (history.canUndo()) {

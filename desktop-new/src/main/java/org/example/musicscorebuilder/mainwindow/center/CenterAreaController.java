@@ -1,6 +1,7 @@
 package org.example.musicscorebuilder.mainwindow.center;
 
 import javafx.animation.AnimationTimer;
+import javafx.application.Platform;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import org.example.musicscorebuilder.EditorContext;
@@ -19,6 +20,7 @@ public class CenterAreaController {
     private final GraphicsContext gc;
 
     private boolean pendingFit = false;
+    private boolean fitScheduled = false;
     private boolean dirty = false;
 
     private final AnimationTimer renderLoop = new AnimationTimer() {
@@ -50,6 +52,7 @@ public class CenterAreaController {
     public void setLayout(ScoreModeLayout layout) {
         context.setCurrentLayout(layout);
         this.pendingFit = true;
+        this.fitScheduled = false;
 
         updateContentBounds(layout);
         requestRender();
@@ -98,15 +101,29 @@ public class CenterAreaController {
 
         viewport.setViewportSize(w, h);
 
-        if (pendingFit && layout.pages.count > 0) {
-            double[] data = layout.pages.data;
-            viewport.fitToHeight(
-                    h,
-                    data[PageLayer.X],
-                    data[PageLayer.Y],
-                    data[PageLayer.H]
-            );
-            pendingFit = false;
+        if (pendingFit && !fitScheduled && layout.pages.count > 0) {
+            fitScheduled = true;
+            Platform.runLater(() -> {
+                ScoreModeLayout current = context.getCurrentLayout();
+                double finalW = canvas.getWidth();
+                double finalH = canvas.getHeight();
+                if (pendingFit && current != null && current.pages.count > 0 && finalW > 0.0 && finalH > 0.0) {
+                    double[] data = current.pages.data;
+                    viewport.setViewportSize(finalW, finalH);
+                    viewport.fitToHeight(
+                            finalH,
+                            data[PageLayer.X],
+                            data[PageLayer.Y],
+                            data[PageLayer.H]
+                    );
+                    pendingFit = false;
+                    fitScheduled = false;
+                    requestRender();
+                } else {
+                    fitScheduled = false;
+                }
+            });
+            return;
         }
 
         double zoom = viewport.getZoom();

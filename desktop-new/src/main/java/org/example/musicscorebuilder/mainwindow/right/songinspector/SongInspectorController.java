@@ -9,7 +9,7 @@ import org.example.musicscorebuilder.mainwindow.right.songinspector.songtranspos
 public class SongInspectorController {
     private final SongInspectorView view;
     private final EditorContext editorContext;
-    private final SongInfoController  songInfoController;
+    private final SongInfoController songInfoController;
     private final SongTranspositionController songTranspositionController;
     private final SongModeController songModeController;
     private final SongLyricsController songLyricsController;
@@ -27,12 +27,12 @@ public class SongInspectorController {
         this.songModeController = songModeController;
         this.songLyricsController = songLyricsController;
 
+        editorContext.scoreProperty().addListener((obs, oldScore, newScore) -> refreshFromContext());
         refreshFromContext();
     }
 
     public void refreshFromContext() {
-//        boolean available = editorContext.getScore() != null;
-        boolean available = true;
+        boolean available = editorContext.getScore() != null;
         view.setScoreAvailable(available);
 
         songInfoController.refreshFromContext();

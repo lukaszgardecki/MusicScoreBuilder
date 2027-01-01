@@ -5,10 +5,10 @@ import org.example.musicscorebuilder.mainwindow.right.fileexplorer.FileExplorerC
 import org.example.musicscorebuilder.mainwindow.right.songinspector.SongInspectorController;
 
 public class RightSidebarController {
-    private RightSidebarView view;
-    private EditorContext context;
-    private SongInspectorController songInspectorController;
-    private FileExplorerController fileExplorerController;
+    private final RightSidebarView view;
+    private final EditorContext context;
+    private final SongInspectorController songInspectorController;
+    private final FileExplorerController fileExplorerController;
 
     public RightSidebarController(RightSidebarView view, EditorContext context,
                                   SongInspectorController songInspectorController,

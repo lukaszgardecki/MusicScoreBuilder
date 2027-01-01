@@ -1,6 +1,7 @@
 package org.example.musicscorebuilder.mainwindow.right.fileexplorer.service;
 
 import java.io.IOException;
+import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.FileVisitResult;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -18,7 +19,49 @@ public final class FileSystemOperations {
             .ofPattern("yyyy-MM-dd HH:mm:ss")
             .withZone(ZoneId.systemDefault());
 
-    private FileSystemOperations() {
+    private FileSystemOperations() {}
+
+    public static Path createDirectory(Path parentDir, String name) throws IOException {
+        return Files.createDirectory(parentDir.resolve(name.trim()));
+    }
+
+    public static Path createFile(Path parentDir, String name) throws IOException {
+        return Files.createFile(parentDir.resolve(name.trim()));
+    }
+
+    public static Path rename(Path target, String newName) throws IOException {
+        String currentName = target.getFileName().toString();
+        String trimmed = newName.trim();
+        if (trimmed.isEmpty() || trimmed.equals(currentName)) {
+            return null;
+        }
+
+        Path destination = target.resolveSibling(trimmed);
+        if (Files.exists(destination)) {
+            throw new FileAlreadyExistsException(
+                    "Element o nazwie „" + trimmed + "” już istnieje."
+            );
+        }
+
+        return Files.move(target, destination);
+    }
+
+    public static Path resolveTargetDirectory(Path selectedPath, Path rootDirectory) {
+        if (rootDirectory == null) {
+            return null;
+        }
+        if (selectedPath == null) {
+            return rootDirectory;
+        }
+        return Files.isDirectory(selectedPath) ? selectedPath : selectedPath.getParent();
+    }
+
+    public static boolean exists(Path path) {
+        return path != null && Files.exists(path);
+    }
+
+    public static boolean isDirectory(Path path) {
+        return path != null && Files.isDirectory(path);
     }
 
     public static Path copy(Path source, Path targetDir) throws IOException {

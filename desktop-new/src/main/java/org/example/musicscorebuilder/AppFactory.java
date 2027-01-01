@@ -57,7 +57,7 @@ public class AppFactory {
     private AppFactory() {}
 
     public static AppComponents createAppComponents() {
-        EditorContext context = createInitialContext();
+        EditorContext context = new EditorContext();
 
         var top = createTopBar(context);
         var left = createLeftSidebar(context);
@@ -151,19 +151,6 @@ public class AppFactory {
     }
 
     private record Part<V, C>(V view, C controller) {}
-
-
-
-    private static EditorContext createInitialContext() {
-        EditorContext context = new EditorContext();
-        Score score = createScore();
-        context.setScore(score);
-        context.setActiveMode(score.getModes().get(0));
-        context.setDirty(false);
-        return context;
-    }
-
-
 
 
     public static Score createScore() {

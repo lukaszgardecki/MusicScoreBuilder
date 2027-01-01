@@ -14,14 +14,16 @@ public class SongTranspositionController {
     }
 
     public void refreshFromContext() {
-//        var score = context.getScore(); // dopasuj do faktycznej nazwy w EditorContext
-//        if (score == null) {
-//            view.setScoreAvailable(false);
-//            return;
-//        }
-//        view.setScoreAvailable(true);
+        boolean hasScore = context.getScore() != null;
+        if (!hasScore) {
+            view.setScoreAvailable(false);
+            return;
+        }
+
+
+        view.setScoreAvailable(true);
 //        view.setValues(
-//                score.getDefaultKeyLabel(), // dopasuj do modelu
+//                score.getDefaultKeyLabel(),
 //                score.isMaxTransposeUpEnabled(),
 //                score.getMaxTransposeUpSemitones(),
 //                score.isMaxTransposeDownEnabled(),
@@ -30,9 +32,9 @@ public class SongTranspositionController {
     }
 
     private void handleAction(SongTranspositionAction action) {
-//        if (context.getScore() == null) {
-//            return;
-//        }
+        if (context.getScore() == null) {
+            return;
+        }
         switch (action) {
             case PREV_DEFAULT_KEY -> prevDefaultKey();
             case NEXT_DEFAULT_KEY -> nextDefaultKey();

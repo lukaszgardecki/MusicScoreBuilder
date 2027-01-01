@@ -34,6 +34,12 @@ public class MainController {
                 bottom::clearCursorPosition
         );
 
+        context.scoreProperty().addListener((obs, oldScore, newScore) -> {
+            if (newScore != null && !newScore.getModes().isEmpty()) {
+                showScoreMode(newScore.getModes().get(0));
+            }
+        });
+
         if (context.getActiveMode() != null) {
             showScoreMode(context.getActiveMode());
         }

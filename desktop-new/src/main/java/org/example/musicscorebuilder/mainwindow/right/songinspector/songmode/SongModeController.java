@@ -22,7 +22,7 @@ public class SongModeController {
     }
 
     public void refreshFromContext() {
-        boolean hasScore = true; // tymczasowo, dopóki EditorContext nie ma Score
+        boolean hasScore = context.getScore() != null;
         if (!hasScore) {
             currentModes.clear();
             activeMode = null;
@@ -40,9 +40,9 @@ public class SongModeController {
     }
 
     private void handleAction(SongModeAction action) {
-        // if (context.getScore() == null) {
-        //     return;
-        // }
+        if (context.getScore() == null) {
+         return;
+        }
         switch (action) {
             case ADD_MODE_REQUESTED -> handleAddMode();
             case REMOVE_SELECTED_MODE_REQUESTED -> handleRemoveSelectedMode();
@@ -88,8 +88,7 @@ public class SongModeController {
     }
 
     private void syncButtonStates() {
-        // boolean hasScore = context.getScore() != null;
-        boolean hasScore = true;
+        boolean hasScore = context.getScore() != null;
         boolean hasAvailableTypesToAdd = Arrays.stream(ScoreModeType.values())
                 .anyMatch(type -> !currentModes.contains(type));
         boolean canRemove = hasScore && activeMode != null && currentModes.size() > 1;
