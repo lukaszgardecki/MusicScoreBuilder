@@ -24,7 +24,7 @@ public class SongInfoView extends TitledPane {
 
     public SongInfoView() {
         setText("Informacje o utworze");
-        setExpanded(false);
+        setExpanded(true);
         getStyleClass().add("song-info-pane");
 
         configureFields();
