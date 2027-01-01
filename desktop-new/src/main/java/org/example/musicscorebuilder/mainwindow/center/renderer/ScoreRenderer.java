@@ -49,6 +49,8 @@ public final class ScoreRenderer {
 
         fillPages(gc, data, firstVisible, lastVisible);
         strokePages(gc, data, firstVisible, lastVisible, zoom);
+
+        fillContentAreas(gc, data, firstVisible, lastVisible, zoom);
     }
 
     private static void fillPages(GraphicsContext gc, double[] data, int first, int last) {
@@ -60,6 +62,20 @@ public final class ScoreRenderer {
                     data[i + PageLayer.W],
                     data[i + PageLayer.H]
             );
+        }
+    }
+
+    private static void fillContentAreas(GraphicsContext gc, double[] data, int first, int last, double zoom) {
+        gc.setFill(Color.RED);
+        gc.setLineWidth(1.0 / zoom);
+
+        for (int i = first; i <= last; i += PageLayer.STRIDE) {
+            double cx = data[i + PageLayer.X] + data[i + PageLayer.MARGIN_LEFT];
+            double cy = data[i + PageLayer.Y] + data[i + PageLayer.MARGIN_TOP];
+            double cw = data[i + PageLayer.EFFECTIVE_W];
+            double ch = data[i + PageLayer.EFFECTIVE_H];
+
+            gc.fillRect(cx, cy, cw, ch);
         }
     }
 
