@@ -3,6 +3,7 @@ package org.example.musicscorebuilder.mainwindow.right.fileexplorer;
 import javafx.scene.control.TreeItem;
 import javafx.stage.DirectoryChooser;
 import javafx.stage.Window;
+import org.example.musicscorebuilder.AppFactory;
 import org.example.musicscorebuilder.EditorContext;
 import org.example.musicscorebuilder.PreferencesService;
 import org.example.musicscorebuilder.components.dialog.DialogFactory;
@@ -18,7 +19,7 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Set;
-import java.util.UUID;
+import java.util.function.Consumer;
 import java.util.function.Predicate;
 
 public class FileExplorerController {
@@ -27,6 +28,7 @@ public class FileExplorerController {
     private final ScoreStorage scoreStorage = new ScoreStorage();
     private final FileExplorerClipboard clipboard = new FileExplorerClipboard();
     private Path currentDirectory;
+    private Consumer<Path> onPathDeleted = p -> {};
 
     public FileExplorerController(FileExplorerView view, EditorContext context) {
         this.view = view;
@@ -34,6 +36,10 @@ public class FileExplorerController {
 
         bindEvents();
         PreferencesService.getSongbookDirectory().ifPresent(this::loadDirectory);
+    }
+
+    public void setOnPathDeleted(Consumer<Path> onPathDeleted) {
+        this.onPathDeleted = onPathDeleted != null ? onPathDeleted : p -> {};
     }
 
     private void bindEvents() {
@@ -166,9 +172,8 @@ public class FileExplorerController {
             }
 
             try {
-                Score newScore = new Score(UUID.randomUUID().toString());
                 String title = fileName.substring(0, fileName.length() - ScoreStorage.JSON_EXTENSION.length());
-                newScore.setTitle(title);
+                Score newScore = AppFactory.createScore(title);
 
                 scoreStorage.save(newScore, newFile, false);
                 context.openDocument(newFile, newScore);
@@ -238,6 +243,7 @@ public class FileExplorerController {
                             deletedCurrentFile = true;
                         }
                         FileSystemOperations.deleteRecursively(target);
+                        onPathDeleted.accept(target);
                     }
                 }
 

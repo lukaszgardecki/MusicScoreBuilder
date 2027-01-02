@@ -34,10 +34,12 @@ public class DocumentTabBarController {
                     openTabs.computeIfAbsent(newPath, p -> new OpenDocument(p, context.getScore()));
                 }
                 refreshTabs();
-            } else if (newPath == null && oldPath != null && context.getScore() == null) {
+            } else if (newPath == null && oldPath != null) {
                 openTabs.remove(oldPath);
                 refreshTabs();
-                onCleared.run();
+                if (openTabs.isEmpty()) {
+                    onCleared.run();
+                }
             }
         });
 
@@ -49,13 +51,27 @@ public class DocumentTabBarController {
                     openTabs.remove(currentFile);
                 }
                 refreshTabs();
-                onCleared.run();
+                if (openTabs.isEmpty()) {
+                    onCleared.run();
+                }
             }
         });
     }
 
     public void setOnCleared(Runnable onCleared) {
         this.onCleared = onCleared != null ? onCleared : () -> {};
+    }
+
+    public void closeTabsUnder(Path target) {
+        if (target == null) return;
+
+        List<Path> toClose = openTabs.keySet().stream()
+                .filter(path -> path.startsWith(target))
+                .toList();
+
+        for (Path path : toClose) {
+            closeTab(path);
+        }
     }
 
     private void selectTab(Path path) {

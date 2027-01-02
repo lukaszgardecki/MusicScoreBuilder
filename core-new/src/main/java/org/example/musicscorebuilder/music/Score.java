@@ -23,7 +23,25 @@ public class Score {
     public String getId() { return id; }
 
     public List<ScoreMode> getModes() { return Collections.unmodifiableList(modes); }
-    public void addMode(ScoreMode mode) { modes.add(Objects.requireNonNull(mode, "mode")); }
+
+    @JsonProperty("modes")
+    public void setModes(List<ScoreMode> modes) {
+        this.modes.clear();
+        if (modes != null) {
+            for (ScoreMode mode : modes) {
+                if (mode != null) {
+                    mode.setScore(this);
+                    this.modes.add(mode);
+                }
+            }
+        }
+    }
+
+    public void addMode(ScoreMode mode) {
+        Objects.requireNonNull(mode, "mode");
+        mode.setScore(this);
+        modes.add(mode);
+    }
 
     public String getNumberNew() { return numberNew; }
     public void setNumberNew(String numberNew) { this.numberNew = numberNew; }

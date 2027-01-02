@@ -40,6 +40,10 @@ public class MainController {
                 right.getFileExplorerController()::refreshCurrentDirectory
         );
 
+        right.getFileExplorerController().setOnPathDeleted(
+                center.getTabBarController()::closeTabsUnder
+        );
+
         center.setOnCursorMoved(
                 bottom::updateCursorPosition,
                 bottom::clearCursorPosition

@@ -153,9 +153,9 @@ public class AppFactory {
     private record Part<V, C>(V view, C controller) {}
 
 
-    public static Score createScore() {
+    public static Score createScore(String title) {
         Score score = new Score(UUID.randomUUID().toString());
-        score.setTitle("Piosenka jakaś");
+        score.setTitle(title);
         score.setSubtitle("super piosenka");
         score.setComposer("Jan Sebastian Bach");
         score.setNumberNew("123");
