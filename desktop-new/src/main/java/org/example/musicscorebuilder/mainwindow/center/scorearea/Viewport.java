@@ -1,4 +1,4 @@
-package org.example.musicscorebuilder.mainwindow.center;
+package org.example.musicscorebuilder.mainwindow.center.scorearea;
 
 import javafx.scene.Node;
 import javafx.scene.input.MouseButton;

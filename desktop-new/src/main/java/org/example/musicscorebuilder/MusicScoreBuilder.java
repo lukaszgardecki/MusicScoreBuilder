@@ -25,7 +25,7 @@ public class MusicScoreBuilder extends Application {
         Scene scene = new Scene(mainWindow);
         mainController.installShortcuts(scene);
         scene.getStylesheets().addAll(
-//                Objects.requireNonNull(getClass().getResource("/styles/center.css")).toExternalForm(),
+                Objects.requireNonNull(getClass().getResource("/styles/center.css")).toExternalForm(),
                 Objects.requireNonNull(getClass().getResource("/styles/left.css")).toExternalForm(),
                 Objects.requireNonNull(getClass().getResource("/styles/right.css")).toExternalForm(),
                 Objects.requireNonNull(getClass().getResource("/styles/forms.css")).toExternalForm(),

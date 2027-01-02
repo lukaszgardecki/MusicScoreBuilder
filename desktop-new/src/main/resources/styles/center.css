@@ -1,3 +1,106 @@
+/* ==========================================================================
+   CENTER AREA (OGÓLNE)
+   ========================================================================== */
+.center-area {
+    -fx-background-color: transparent;
+}
+
+/* ==========================================================================
+   DOCUMENT TAB BAR (PASEK KART OTWARTYCH PLIKÓW)
+   ========================================================================== */
+.document-tab-bar-scroll {
+    -fx-background-color: #f3f4f6;
+    -fx-border-color: transparent transparent #d0d5dd transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.document-tab-bar-scroll > .viewport {
+    -fx-background-color: #f3f4f6;
+}
+
+.document-tab-bar {
+    -fx-background-color: #f3f4f6;
+    -fx-padding: 0;
+    -fx-spacing: 0;
+}
+
+.document-tab {
+    -fx-background-color: #f3f4f6;
+    -fx-border-color: transparent #d0d5dd transparent transparent;
+    -fx-border-width: 0 1 0 0;
+    -fx-padding: 0 6 0 12;
+    -fx-cursor: hand;
+    -fx-alignment: center-left;
+}
+
+.document-tab:hover {
+    -fx-background-color: #eaecf0;
+}
+
+.document-tab.active {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d0d5dd #d0d5dd transparent transparent;
+    -fx-border-width: 1 1 0 0;
+    -fx-padding: 0 6 0 12;
+}
+
+.document-tab-title {
+    -fx-font-size: 12px;
+    -fx-text-fill: #475467;
+    -fx-padding: 4 0 4 0;
+}
+
+.document-tab-title.dirty {
+    -fx-font-style: italic;
+}
+
+.document-tab.active .document-tab-title {
+    -fx-text-fill: #1d2939;
+}
+
+.document-tab-close {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+    -fx-min-width: 18px;
+    -fx-min-height: 18px;
+    -fx-pref-width: 18px;
+    -fx-pref-height: 18px;
+    -fx-max-width: 18px;
+    -fx-max-height: 18px;
+    -fx-cursor: hand;
+    -fx-background-radius: 3;
+    -fx-alignment: center;
+}
+
+.document-tab-close-icon {
+    -fx-fill: transparent;
+    -fx-stroke: #344054;
+    -fx-stroke-width: 1.1;
+    -fx-stroke-line-cap: round;
+}
+
+.document-tab-close:hover {
+    -fx-background-color: #e4e7ec;
+}
+
+.document-tab-close:hover .document-tab-close-icon {
+    -fx-stroke: #1d2939;
+}
+
+/* ==========================================================================
+   SCORE AREA (OBSZAR PARTYTURY)
+   ========================================================================== */
+.score-area {
+    -fx-background-color: #bcc1cc;
+}
+
+/* ==========================================================================
+   LEGACY / POPRZEDNIE STYLE
+   ========================================================================== */
 #scrollPane:focused {
     -fx-focus-color: transparent;
     -fx-faint-focus-color: transparent;

@@ -63,9 +63,7 @@ public class FileExplorerController {
     private void openFile(Path path) {
         try {
             Score score = scoreStorage.load(path);
-            context.setScore(score);
-            context.setCurrentFile(path);
-            context.setDirty(false);
+            context.openDocument(path, score);
         } catch (IOException e) {
             DialogFactory.showError(getOwnerWindow(), "Nie udało się otworzyć pliku", e.getMessage());
         }
@@ -173,9 +171,7 @@ public class FileExplorerController {
                 newScore.setTitle(title);
 
                 scoreStorage.save(newScore, newFile, false);
-                context.setScore(newScore);
-                context.setCurrentFile(newFile);
-                context.setDirty(false);
+                context.openDocument(newFile, newScore);
                 refreshCurrentDirectory(newFile);
             } catch (IOException e) {
                 DialogFactory.showError(getOwnerWindow(), "Nie udało się utworzyć pliku", e.getMessage());
@@ -246,9 +242,7 @@ public class FileExplorerController {
                 }
 
                 if (deletedCurrentFile) {
-                    context.setScore(null);
-                    context.setCurrentFile(null);
-                    context.setDirty(false);
+                    context.switchToDocument(null);
                 }
 
                 refreshCurrentDirectory(parentToSelect);
