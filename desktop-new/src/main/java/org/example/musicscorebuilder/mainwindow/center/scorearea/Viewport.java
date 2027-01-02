@@ -120,6 +120,18 @@ public class Viewport {
         clamp();
     }
 
+    public ViewportState captureState() {
+        return new ViewportState(scrollX, scrollY, zoom);
+    }
+
+    public void restoreState(ViewportState state) {
+        if (state == null) return;
+        this.zoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, state.zoom()));
+        this.scrollX = state.scrollX();
+        this.scrollY = state.scrollY();
+        clamp();
+    }
+
     private void clamp() {
         if (viewW <= 0.0 || viewH <= 0.0) return;
 

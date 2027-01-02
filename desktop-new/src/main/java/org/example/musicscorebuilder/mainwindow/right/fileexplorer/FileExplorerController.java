@@ -67,6 +67,9 @@ public class FileExplorerController {
     }
 
     private void openFile(Path path) {
+        if (context.focusIfOpen(path)) {
+            return;
+        }
         try {
             Score score = scoreStorage.load(path);
             context.openDocument(path, score);

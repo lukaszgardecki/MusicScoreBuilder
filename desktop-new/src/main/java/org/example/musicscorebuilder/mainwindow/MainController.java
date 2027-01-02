@@ -2,6 +2,7 @@ package org.example.musicscorebuilder.mainwindow;
 
 import javafx.scene.Scene;
 import org.example.musicscorebuilder.EditorContext;
+import org.example.musicscorebuilder.OpenDocument;
 import org.example.musicscorebuilder.engine.LayoutEngine;
 import org.example.musicscorebuilder.layout.ScoreModeLayout;
 import org.example.musicscorebuilder.mainwindow.bottom.BottomBarController;
@@ -39,7 +40,6 @@ public class MainController {
         top.getMenuBarController().setOnFileSaved(
                 right.getFileExplorerController()::refreshCurrentDirectory
         );
-
         right.getFileExplorerController().setOnPathDeleted(
                 center.getTabBarController()::closeTabsUnder
         );
@@ -68,5 +68,10 @@ public class MainController {
         context.setActiveMode(mode);
         ScoreModeLayout layout = layoutEngine.compute(mode, context.getCurrentLayout());
         center.setLayout(layout);
+
+        OpenDocument active = context.getActiveDocument();
+        if (active != null && active.getViewportState() != null) {
+            center.restoreViewportState(active.getViewportState());
+        }
     }
 }

@@ -8,12 +8,14 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Consumer;
 
 public class DocumentTabBarController {
     private final DocumentTabBarView view;
     private final EditorContext context;
     private final Map<Path, OpenDocument> openTabs = new LinkedHashMap<>();
     private Runnable onCleared = () -> {};
+    private Consumer<OpenDocument> onBeforeSwitch = doc -> {};
     private boolean updatingFromTab = false;
 
     public DocumentTabBarController(DocumentTabBarView view, EditorContext context) {
@@ -62,6 +64,10 @@ public class DocumentTabBarController {
         this.onCleared = onCleared != null ? onCleared : () -> {};
     }
 
+    public void setOnBeforeSwitch(Consumer<OpenDocument> onBeforeSwitch) {
+        this.onBeforeSwitch = onBeforeSwitch != null ? onBeforeSwitch : doc -> {};
+    }
+
     public void closeTabsUnder(Path target) {
         if (target == null) return;
 
@@ -78,6 +84,11 @@ public class DocumentTabBarController {
         OpenDocument doc = openTabs.get(path);
         if (doc == null) return;
 
+        OpenDocument previous = context.getActiveDocument();
+        if (previous != null) {
+            onBeforeSwitch.accept(previous);
+        }
+
         updatingFromTab = true;
         try {
             context.switchToDocument(doc);
@@ -93,6 +104,7 @@ public class DocumentTabBarController {
         List<Path> keys = new ArrayList<>(openTabs.keySet());
         int index = keys.indexOf(path);
         openTabs.remove(path);
+        context.closeDocument(path);
 
         if (path.equals(context.getCurrentFile())) {
             if (openTabs.isEmpty()) {

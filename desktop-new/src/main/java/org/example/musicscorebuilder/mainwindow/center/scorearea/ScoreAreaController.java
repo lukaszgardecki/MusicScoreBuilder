@@ -5,6 +5,7 @@ import javafx.application.Platform;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import org.example.musicscorebuilder.EditorContext;
+import org.example.musicscorebuilder.OpenDocument;
 import org.example.musicscorebuilder.engine.PageLayer;
 import org.example.musicscorebuilder.layout.ScoreModeLayout;
 import org.example.musicscorebuilder.mainwindow.center.renderer.ScoreRenderer;
@@ -45,8 +46,20 @@ public class ScoreAreaController {
         canvas.widthProperty().addListener(obs -> requestRender());
         canvas.heightProperty().addListener(obs -> requestRender());
 
-        viewport.attachPanning(view, this::requestRender);
-        viewport.attachScrolling(view, this::requestRender);
+        viewport.attachPanning(view, this::onViewportChanged);
+        viewport.attachScrolling(view, this::onViewportChanged);
+    }
+
+    private void onViewportChanged() {
+        saveViewportState();
+        requestRender();
+    }
+
+    private void saveViewportState() {
+        OpenDocument active = context.getActiveDocument();
+        if (active != null && !pendingFit) {
+            active.setViewportState(viewport.captureState());
+        }
     }
 
     public void setLayout(ScoreModeLayout layout) {
@@ -55,6 +68,18 @@ public class ScoreAreaController {
         this.fitScheduled = false;
 
         updateContentBounds(layout);
+        requestRender();
+    }
+
+    public ViewportState captureViewportState() {
+        return viewport.captureState();
+    }
+
+    public void restoreViewportState(ViewportState state) {
+        if (state == null) return;
+        this.pendingFit = false;
+        this.fitScheduled = false;
+        viewport.restoreState(state);
         requestRender();
     }
 
@@ -127,6 +152,7 @@ public class ScoreAreaController {
                     );
                     pendingFit = false;
                     fitScheduled = false;
+                    saveViewportState();
                     requestRender();
                 } else {
                     fitScheduled = false;

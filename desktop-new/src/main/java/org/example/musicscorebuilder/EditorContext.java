@@ -11,13 +11,16 @@ import org.example.musicscorebuilder.music.ScoreMode;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 public class EditorContext {
     private final ObjectProperty<Score> score = new SimpleObjectProperty<>();
     private final ObjectProperty<Path> currentFile = new SimpleObjectProperty<>();
 
+    private final Map<Path, OpenDocument> openDocuments = new HashMap<>();
     private OpenDocument activeDocument;
     private final List<Runnable> historyListeners = new ArrayList<>();
     private final HistoryManager emptyHistory = new HistoryManager();
@@ -29,10 +32,33 @@ public class EditorContext {
         return activeDocument;
     }
 
+    public boolean focusIfOpen(Path path) {
+        if (path == null) return false;
+        OpenDocument existing = openDocuments.get(path.toAbsolutePath().normalize());
+        if (existing != null) {
+            switchToDocument(existing);
+            return true;
+        }
+        return false;
+    }
+
     public OpenDocument openDocument(Path path, Score score) {
-        OpenDocument doc = new OpenDocument(path, score);
+        Path normalized = path.toAbsolutePath().normalize();
+        OpenDocument existing = openDocuments.get(normalized);
+        if (existing != null) {
+            switchToDocument(existing);
+            return existing;
+        }
+
+        OpenDocument doc = new OpenDocument(normalized, score);
+        openDocuments.put(normalized, doc);
         switchToDocument(doc);
         return doc;
+    }
+
+    public void closeDocument(Path path) {
+        if (path == null) return;
+        openDocuments.remove(path.toAbsolutePath().normalize());
     }
 
     public void switchToDocument(OpenDocument document) {
@@ -41,6 +67,9 @@ public class EditorContext {
             this.score.set(null);
             this.currentFile.set(null);
         } else {
+            if (document.getFile() != null) {
+                openDocuments.put(document.getFile().toAbsolutePath().normalize(), document);
+            }
             this.score.set(document.getScore());
             this.currentFile.set(document.getFile());
         }
@@ -50,7 +79,11 @@ public class EditorContext {
     public Score getScore() { return score.get(); }
     public void setScore(Score score) {
         if (activeDocument == null) {
-            activeDocument = new OpenDocument(currentFile.get(), score);
+            Path file = currentFile.get();
+            activeDocument = new OpenDocument(file, score);
+            if (file != null) {
+                openDocuments.put(file.toAbsolutePath().normalize(), activeDocument);
+            }
         } else {
             activeDocument.setScore(score);
             activeDocument.getSelectedIds().clear();
@@ -65,7 +98,13 @@ public class EditorContext {
     public Path getCurrentFile() { return currentFile.get(); }
     public void setCurrentFile(Path path) {
         if (activeDocument != null) {
+            if (activeDocument.getFile() != null) {
+                openDocuments.remove(activeDocument.getFile().toAbsolutePath().normalize());
+            }
             activeDocument.setFile(path);
+            if (path != null) {
+                openDocuments.put(path.toAbsolutePath().normalize(), activeDocument);
+            }
         }
         currentFile.set(path);
     }

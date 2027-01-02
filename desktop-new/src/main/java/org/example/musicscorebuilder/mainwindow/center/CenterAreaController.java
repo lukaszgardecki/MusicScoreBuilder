@@ -3,6 +3,7 @@ package org.example.musicscorebuilder.mainwindow.center;
 import org.example.musicscorebuilder.EditorContext;
 import org.example.musicscorebuilder.layout.ScoreModeLayout;
 import org.example.musicscorebuilder.mainwindow.center.scorearea.ScoreAreaController;
+import org.example.musicscorebuilder.mainwindow.center.scorearea.ViewportState;
 import org.example.musicscorebuilder.mainwindow.center.tabs.DocumentTabBarController;
 
 import java.util.function.BiConsumer;
@@ -16,6 +17,11 @@ public class CenterAreaController {
         this.scoreAreaController = new ScoreAreaController(view.getScoreAreaView(), context);
 
         this.tabBarController.setOnCleared(this.scoreAreaController::clear);
+        this.tabBarController.setOnBeforeSwitch(previousDoc -> {
+            if (previousDoc != null) {
+                previousDoc.setViewportState(scoreAreaController.captureViewportState());
+            }
+        });
     }
 
     public DocumentTabBarController getTabBarController() {
@@ -28,6 +34,14 @@ public class CenterAreaController {
 
     public void setLayout(ScoreModeLayout layout) {
         scoreAreaController.setLayout(layout);
+    }
+
+    public ViewportState captureViewportState() {
+        return scoreAreaController.captureViewportState();
+    }
+
+    public void restoreViewportState(ViewportState state) {
+        scoreAreaController.restoreViewportState(state);
     }
 
     public void requestRender() {

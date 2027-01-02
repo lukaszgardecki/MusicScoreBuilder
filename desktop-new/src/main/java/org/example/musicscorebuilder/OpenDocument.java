@@ -2,6 +2,7 @@ package org.example.musicscorebuilder;
 
 import org.example.musicscorebuilder.history.HistoryManager;
 import org.example.musicscorebuilder.layout.ScoreModeLayout;
+import org.example.musicscorebuilder.mainwindow.center.scorearea.ViewportState;
 import org.example.musicscorebuilder.music.Score;
 import org.example.musicscorebuilder.music.ScoreMode;
 
@@ -14,6 +15,7 @@ public class OpenDocument {
     private Score score;
     private ScoreMode activeMode;
     private ScoreModeLayout currentLayout;
+    private ViewportState viewportState;
     private final Set<String> selectedIds = new HashSet<>();
     private final HistoryManager history = new HistoryManager();
     private boolean dirty;
@@ -37,6 +39,9 @@ public class OpenDocument {
 
     public ScoreModeLayout getCurrentLayout() { return currentLayout; }
     public void setCurrentLayout(ScoreModeLayout currentLayout) { this.currentLayout = currentLayout; }
+
+    public ViewportState getViewportState() { return viewportState; }
+    public void setViewportState(ViewportState viewportState) { this.viewportState = viewportState; }
 
     public Set<String> getSelectedIds() { return selectedIds; }
     public HistoryManager getHistory() { return history; }
